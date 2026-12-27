@@ -75,6 +75,7 @@ own tests, so I can delete the code and write it again for practice:
 - `app/providers/`: the real AIs. `app/catalog.py`: which ones the app offers
 - `app/keys.py`: Windows Credential Manager. `app/security.py`: keeps websites out
 - `app/core.py`: puts the parts together. `app/main.py`: web endpoints
+- `app/window.py`: opens the window. `web/src/`: the screens. `web/src/tokens.css`: colours and fonts
 - `tests/fakes.py`: the pretend AIs. They are never part of the app
 
 ## 4. Tech
@@ -199,7 +200,7 @@ write "waiting for Harish" beside the step and go on to the next one.
 - [x] **3. Real AIs and safe keys.** Ollama and one free online AI, keys in Credential Manager, fake AIs
       moved to `tests/`, streaming and cooldown.
       *Done when:* both give real answers, and pausing the first makes the second answer.
-- [ ] **4. The real UI.** Setup, chat, My AIs and Settings, in its own window.
+- [x] **4. The real UI.** Setup, chat, My AIs and Settings, in its own window.
       *Done when:* the first AI is paused in the middle of a chat, a message is sent again, and the next
       one answers with a clear note.
 - [ ] **5. Connect other apps and token limits.** Hold an estimate, then settle to the real number.
@@ -247,7 +248,7 @@ built yet. Don't call this "production-grade" or "enterprise".
 - Run from source: `run.bat`
 - Tests: `.venv\Scripts\python -m pytest -q`
 - Real AIs, using the keys in `.env`: `.venv\Scripts\python -m tools.check_real_ais`
-- UI, once `web/` exists: `cd web`, then `npm run dev`, `npm test` or `npm run build`
+- UI: `cd web`, then `npm test`, `npm run build`, or `npm run dev` beside `.venv\Scripts\python -m tools.dev`
 - Installer: add the command here in step 9
 
 Keep `run.bat` working by double-click after every step. Update sections 3 and 9 and this list when

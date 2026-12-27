@@ -3,6 +3,7 @@
 import json
 import time
 import uuid
+import webbrowser
 from contextlib import aclosing, asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -65,6 +66,10 @@ class Download(BaseModel):
     model: str
 
 
+class Link(BaseModel):
+    url: str = Field(max_length=4000)
+
+
 def problem(message: str, status: int = 400) -> JSONResponse:
     return JSONResponse({"error": {"message": message}}, status)
 
@@ -90,6 +95,7 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
 
     app = FastAPI(title="LLM Gateway", docs_url=None, redoc_url=None, openapi_url=None, lifespan=life)
     app.state.core = core
+    app.state.focus = lambda: None
     ollama = Ollama(core._local)
 
     @app.exception_handler(Refused)
@@ -106,6 +112,12 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
     async def health():
         return {"app": "llm-gateway", "version": __version__}
 
+    @app.post("/focus")
+    async def focus():
+        """The user opened the app a second time, so bring the first window to the front."""
+        app.state.focus()
+        return {"ok": True}
+
     # Start-up
 
     @app.get("/api/state")
@@ -121,6 +133,14 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
             "version": __version__, "ais": core.cards(), "kinds": kinds,
             "settings": core.settings.all(),
         }  # fmt: skip
+
+    @app.post("/api/open")
+    async def open_link(link: Link):
+        """Open in the normal browser. Only web pages: other kinds of links could start programs."""
+        if not link.url.lower().startswith(("https://", "http://")):
+            return problem("Only web links can be opened.")
+        webbrowser.open(link.url)
+        return {"ok": True}
 
     # My AIs
 

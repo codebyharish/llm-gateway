@@ -61,6 +61,26 @@ website sent you?) and a random *token* that only our own window knows.
 8. The app only listens on `127.0.0.1`. Why does it still need the Host and Origin checks?
 9. Why does the app try a key with a real call before saving it?
 
+## Step 4. The real UI
+
+**Problem.** A clever kitchen is useless if kids cannot read the menu. Most of our users are not experts.
+
+**How we solved it.** One window, chat first. The screen draws words as they arrive, and when the cook changes
+it draws a line across the chat that says so. Colours and fonts live in one file, so every screen matches.
+Answers are Markdown, and Markdown from a stranger can hide code, so we never turn it into real HTML.
+
+**Read.** `web/src/useChats.ts` (how an answer arrives), `web/src/Answer.tsx` (safe Markdown) and
+`web/src/tokens.css` (all colours).
+
+**Break it.** In `web/src/ChatScreen.tsx`, make `follow.current` always true. Now scroll up while an answer is
+coming: the screen pulls you back down.
+
+**Interview questions**
+
+10. An AI's answer contains `<script>`. Why does it not run?
+11. How does the screen show words before the answer is finished?
+12. Why do we not load pictures that are inside an answer?
+
 ---
 
 ## Answers
@@ -78,3 +98,8 @@ website sent you?) and a random *token* that only our own window knows.
    website. Host stops DNS rebinding, where a website's name is changed to point at 127.0.0.1.
 9. The user finds out about a wrong key at once, on the screen where they can fix it, and not in the middle
    of a chat.
+10. `react-markdown` builds React elements and never uses raw HTML, so it stays plain text. The page rules
+    (Content-Security-Policy) also block any code that is not ours. Two locks are better than one.
+11. The server sends one small JSON line for each piece. The browser reads them with a stream reader and draws
+    at most once per frame, so fast answers do not make the window slow.
+12. Loading a picture tells its owner that you opened it, and its address can carry words from your chat out.

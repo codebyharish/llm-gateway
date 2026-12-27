@@ -17,3 +17,5 @@ web/dist/
 build/
 dist/
 *.log
+.dev-data/
+.claude/

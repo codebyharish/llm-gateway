@@ -83,6 +83,15 @@ def test_files_outside_the_screens_folder_are_not_served(world):
         assert "API_KEY" not in world.http.get(path).text
 
 
+@pytest.mark.parametrize("url", ["file:///C:/Windows/System32/calc.exe", "calc.exe", "javascript:alert(1)", "ms-settings:"])
+def test_only_web_links_are_opened(world, url, monkeypatch):
+    opened = []
+    monkeypatch.setattr("webbrowser.open", opened.append)
+    assert world.http.post("/api/open", json={"url": url}).status_code == 400
+    world.http.post("/api/open", json={"url": "https://example.com"})
+    assert opened == ["https://example.com"]
+
+
 # Safety: keys
 
 
@@ -128,7 +137,7 @@ def test_removing_an_ai_removes_its_key(world):
 def test_a_refused_key_shows_a_key_problem_until_a_new_key_is_added(world):
     world.add_both()
     world.brains["gemini"] = FakeAI(ProviderError(Reason.KEY))
-    assert note(world.chat("hi")) == "Gemini's key was refused, so This computer answered."
+    assert note(world.chat("hi")) == "Gemini's key was refused, so this computer answered."
     assert world.http.get("/api/ais").json()[0]["status"] == "key_problem"
     world.brains["gemini"] = says("back")
     world.http.post("/api/ais", json={"kind": "gemini", "key": KEY})
@@ -153,7 +162,7 @@ def test_pausing_the_first_ai_in_the_middle_of_a_chat(world):
     history = world.http.get("/api/chats/c1").json()
     second = world.chat(*history, "again", chat_id="c1")
     assert said(second) == "Hello from Ollama"
-    assert note(second) == "Gemini is paused, so This computer answered."
+    assert note(second) == "Gemini is paused, so this computer answered."
     assert [m.content for m in world.brains["ollama"].calls[-1]] == ["hi", "Hello from Gemini", "again"]
 
 
