@@ -14,6 +14,7 @@ class Reason(StrEnum):
     EMPTY = "empty"            # it answered with nothing
     PAUSED = "paused"          # the user paused it
     TOO_LONG = "too_long"      # the chat is too long for this model
+    OWN_LIMIT = "own_limit"    # a limit that the user set in this app
     BAD_REQUEST = "bad_request"  # the request itself is wrong
 
 

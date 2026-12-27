@@ -53,6 +53,8 @@ export function SettingsScreen({ settings, version, onChange, onDeleted }: {
           onChange={(save_chats) => change({ save_chats })}
         />
 
+        <DailyLimit value={settings.daily_limit} onChange={(daily_limit) => change({ daily_limit })} />
+
         <Part title="My data">
           <p className="text-muted">
             The export has your chats, usage and settings. It never has your keys. Deleting also removes your keys.
@@ -97,6 +99,44 @@ export function SettingsScreen({ settings, version, onChange, onDeleted }: {
         </Confirm>
       )}
     </Page>
+  )
+}
+
+function DailyLimit({ value, onChange }: { value: number | null; onChange: (n: number | null) => void }) {
+  const [text, setText] = useState(value ? String(value) : '')
+  const wanted = text.trim() ? Number(text) : null
+  const wrong = wanted !== null && !(Number.isInteger(wanted) && wanted > 0)
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (!wrong) onChange(wanted)
+      }}
+    >
+      <label htmlFor="daily" className="font-semibold">
+        Daily limit in tokens
+      </label>
+      <p id="daily-help" className="text-muted">
+        For the whole app: your chats and your connected apps. 1,000 tokens are about 750 English words. Leave it
+        empty for no limit.
+      </p>
+      <div className="mt-2 flex flex-wrap gap-2">
+        <input
+          id="daily"
+          inputMode="numeric"
+          value={text}
+          placeholder="No limit"
+          aria-describedby="daily-help"
+          aria-invalid={wrong}
+          onChange={(e) => setText(e.target.value)}
+          className="min-h-9 w-40 rounded-control border border-edge bg-surface px-3 tabular-nums"
+        />
+        <Button type="submit" disabled={wrong || wanted === value}>
+          Save
+        </Button>
+      </div>
+      {wrong && <p className="mt-1 text-problem">Use a whole number, like 50000.</p>}
+    </form>
   )
 }
 

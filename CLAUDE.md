@@ -75,6 +75,7 @@ own tests, so I can delete the code and write it again for practice:
 - `app/providers/`: the real AIs. `app/catalog.py`: which ones the app offers
 - `app/keys.py`: Windows Credential Manager. `app/security.py`: keeps websites out
 - `app/core.py`: puts the parts together. `app/main.py`: web endpoints
+- `app/limits/`: hold and settle. `app/openai_api.py` and `app/app_keys.py`: the door for other apps
 - `app/window.py`: opens the window. `web/src/`: the screens. `web/src/tokens.css`: colours and fonts
 - `tests/fakes.py`: the pretend AIs. They are never part of the app
 
@@ -203,7 +204,7 @@ write "waiting for Harish" beside the step and go on to the next one.
 - [x] **4. The real UI.** Setup, chat, My AIs and Settings, in its own window.
       *Done when:* the first AI is paused in the middle of a chat, a message is sent again, and the next
       one answers with a clear note.
-- [ ] **5. Connect other apps and token limits.** Hold an estimate, then settle to the real number.
+- [x] **5. Connect other apps and token limits.** Hold an estimate, then settle to the real number.
       *Done when:* a real outside tool works with a gateway key, 20 requests at once stay inside the
       limit, and stopped requests give tokens back.
 - [ ] **6. More AIs and the Usage screen.**
@@ -248,6 +249,7 @@ built yet. Don't call this "production-grade" or "enterprise".
 - Run from source: `run.bat`
 - Tests: `.venv\Scripts\python -m pytest -q`
 - Real AIs, using the keys in `.env`: `.venv\Scripts\python -m tools.check_real_ais`
+- Limits and outside tools, with real AIs: `.venv\Scripts\python -m tools.check_connect`
 - UI: `cd web`, then `npm test`, `npm run build`, or `npm run dev` beside `.venv\Scripts\python -m tools.dev`
 - Installer: add the command here in step 9
 

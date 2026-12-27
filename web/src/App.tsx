@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ChatScreen } from './ChatScreen'
+import { ConnectApps } from './ConnectApps'
 import { MyAIs } from './MyAIs'
 import { SettingsScreen } from './SettingsScreen'
 import { Setup } from './Setup'
@@ -8,7 +9,7 @@ import type { AICard, AppState, ChatInfo, Settings } from './types'
 import { Button, Confirm, Icon, IconButton, Notice, statusText } from './ui'
 import { type Chats, useChats } from './useChats'
 
-const SCREENS = { ais: 'My AIs', settings: 'Settings' } as const
+const SCREENS = { ais: 'My AIs', connect: 'Connect other apps', settings: 'Settings' } as const
 type Screen = 'chat' | keyof typeof SCREENS
 
 function useTheme(theme: Settings['theme'] | undefined) {
@@ -104,6 +105,7 @@ export function App() {
             <ChatScreen chats={chats} ready={ais.filter((a) => a.status === 'ready').map((a) => a.name)} openAIs={() => go('ais')} />
           )}
           {screen === 'ais' && <MyAIs ais={ais} kinds={state.kinds} onChange={setAIs} />}
+          {screen === 'connect' && <ConnectApps />}
           {screen === 'settings' && (
             <SettingsScreen
               settings={state.settings}

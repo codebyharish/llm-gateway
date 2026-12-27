@@ -33,6 +33,14 @@ export type Settings = {
 
 export type AppState = { version: string; ais: AICard[]; kinds: Kind[]; settings: Settings }
 
+export type ConnectedApp = {
+  id: string
+  name: string
+  last_four: string
+  tokens_per_minute: number
+  created: number
+}
+
 export type About = {
   state?: 'done' | 'stopped' | 'broke'
   ai_id?: string
