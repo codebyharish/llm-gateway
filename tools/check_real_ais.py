@@ -36,11 +36,11 @@ def env_keys() -> dict:
     return {name.removesuffix("_API_KEY").lower(): value.strip() for name, value in pairs if value.strip()}
 
 
-def serve(folder: str):
+def serve(folder: str, core: Core | None = None):
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
-    core = Core(Database(Path(folder) / "check.db"), KeysInMemory())
+    core = core or Core(Database(Path(folder) / "check.db"), KeysInMemory())
     config = uvicorn.Config(create_app(core, "check", port), host="127.0.0.1", port=port, log_level="warning")
     server = uvicorn.Server(config)
     threading.Thread(target=server.run, daemon=True).start()

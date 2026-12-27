@@ -231,7 +231,8 @@ write "waiting for Harish" beside the step and go on to the next one.
 - [ ] **10. Public release.** README with one screenshot, one short GIF, a big download link, a privacy
       note and a licence. Show me everything, then ask before publishing.
       *Done when:* 5 people install it without my help, and I have written down what confused them.
-- [ ] **11. Measure it.** A script for the delay the gateway adds and how fast the app opens.
+      *Waiting for Harish:* say yes to publishing, then 5 people install it.
+- [x] **11. Measure it.** A script for the delay the gateway adds and how fast the app opens.
       *Done when:* the numbers in the README come from that script.
 - [ ] **12. Server version for a team.** The same gateway core without the chat screens, started with
       `docker compose up`. Usage in PostgreSQL, token limits in Redis, AI keys from environment
@@ -258,6 +259,7 @@ built yet. Don't call this "production-grade" or "enterprise".
 - Limits and outside tools, with real AIs: `.venv\Scripts\python -m tools.check_connect`
 - Score of the privacy check: `.venv\Scripts\python -m tools.check_privacy`
 - Score of saved answers: `.venv\Scripts\python -m tools.check_saved_answers`
+- The numbers in the README: `.venv\Scripts\python -m tools.measure`
 - UI: `cd web`, then `npm test`, `npm run build`, or `npm run dev` beside `.venv\Scripts\python -m tools.dev`
 - Installer: `.venv\Scripts\python installer\build.py` puts the setup file in `dist/`. GitHub builds it too, and a tag
   such as `v0.1.0` makes a draft release

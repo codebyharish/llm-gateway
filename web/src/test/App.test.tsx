@@ -151,3 +151,25 @@ test('what was hidden is shown', async () => {
   await userEvent.click(await screen.findByText('1 private detail was hidden from Gemini'))
   expect(screen.getByText('[email 1]')).toBeVisible()
 })
+
+test('an answer that is still coming is not called stopped', async () => {
+  let end = () => {}
+  chat = () =>
+    new Response(
+      new ReadableStream({
+        start(c) {
+          const say = (e: object) => c.enqueue(new TextEncoder().encode(`${JSON.stringify(e)}\n`))
+          say({ type: 'started', state: 'stopped', ai_id: 'gemini', ai_name: 'Gemini' })
+          say({ type: 'said', text: 'Half of it' })
+          end = () => (say({ type: 'finished', message: null }), c.close())
+        },
+      }),
+    )
+  render(<App />)
+  await ask('hi')
+  expect(await screen.findByText('Half of it')).toBeVisible()
+  expect(screen.queryByText('You stopped this answer.')).toBeNull()
+  end()
+  expect(await screen.findByRole('button', { name: 'Retry' })).toBeVisible()
+  expect(screen.queryByText('You stopped this answer.')).toBeNull()
+})
