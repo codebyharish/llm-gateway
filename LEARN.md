@@ -81,6 +81,28 @@ coming: the screen pulls you back down.
 11. How does the screen show words before the answer is finished?
 12. Why do we not load pictures that are inside an answer?
 
+## Step 5. Connect other apps, and token limits
+
+**Problem.** Other kids want to use our helper too. One greedy kid could spend everybody's coins, and we only
+know the real price *after* the meal is cooked.
+
+**How we solved it.** Each kid gets their own card (a gateway key) and their own coins per minute. Before the
+meal the helper **holds** enough coins for the biggest possible price. After it, the helper **settles**: keeps
+the real price and gives the rest back. If the meal fails or the kid leaves, the unused coins go back too.
+We keep only a fingerprint (hash) of each card, so nobody can copy a card from our notebook.
+
+**Read.** `app/limits/hold_settle.py` (rewrite this one yourself!), then `app/limits/guard.py` and
+`app/openai_api.py`.
+
+**Break it.** In `hold`, remove `with self._lock:` and imagine 20 requests that all look at the free room before
+any of them takes it. Then make `settle` do nothing and run `tests/test_hold_settle.py`.
+
+**Interview questions**
+
+13. Why hold an estimate first? Why not just count tokens after each answer?
+14. What does the lock in `hold` protect?
+15. Why is a plain SHA-256 hash fine for gateway keys, when passwords need a slow hash?
+
 ---
 
 ## Answers
@@ -103,3 +125,8 @@ coming: the screen pulls you back down.
 11. The server sends one small JSON line for each piece. The browser reads them with a stream reader and draws
     at most once per frame, so fast answers do not make the window slow.
 12. Loading a picture tells its owner that you opened it, and its address can carry words from your chat out.
+13. With 20 requests at once, counting afterwards is too late: all 20 are already running and paid for.
+14. "Is there room?" and "take the room" must happen as one step. Without the lock, two requests can both see
+    the last free place and both take it. This is called a race condition.
+15. People choose weak passwords that can be guessed, so guessing must be slow. Our keys are 32 random bytes,
+    and nobody can guess those however fast they try.

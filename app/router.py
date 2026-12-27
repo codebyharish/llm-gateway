@@ -130,11 +130,12 @@ class Gateway:
         previous_ai: str | None = None,
         only_ai: str | None = None,
         max_tokens: int | None = None,
+        record: Record | None = None,
     ) -> AsyncIterator[Event]:
         """Close this generator to stop. Whatever happens, one row is saved in the usage table."""
         began = time.monotonic()
         need = count_messages(messages)
-        row = Record(app=app, outcome="stopped")
+        row = record or Record(app=app, outcome="stopped")
         said: list[str] = []
         lineup = self._lineup(only_ai)
         skipped = lineup.skipped

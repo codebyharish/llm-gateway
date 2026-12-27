@@ -9,11 +9,15 @@ import httpx
 
 from app import catalog, explain
 from app.ai_store import AIStore
+from app.app_keys import AppKeys
 from app.chats import Chats
 from app.cooldown import Cooldowns
 from app.db import Database
 from app.errors import ProviderError, Reason
 from app.keys import KeyStore, last_four, tidy_key
+from app.limits.daily import TokensPerDay
+from app.limits.guard import answer_within_limits
+from app.limits.hold_settle import TokensPerMinute
 from app.providers.base import Message, Provider, Text
 from app.router import AI, Gateway
 from app.settings import Settings
@@ -44,6 +48,9 @@ class Core:
         self.settings = Settings(db)
         self.usage = SqliteUsage(db)
         self.cooldowns = Cooldowns()
+        self.apps = AppKeys(db)
+        self.per_minute = TokensPerMinute()
+        self.per_day = TokensPerDay(self.usage.tokens_since)
         limits = httpx.Timeout(60, connect=10)
         self._online = httpx.AsyncClient(timeout=limits, verify=_certificates())
         # trust_env=False: never send local messages through a company or college proxy.
@@ -72,6 +79,20 @@ class Core:
         if catalog.KINDS[ai.kind].needs_key and not key:
             raise ProviderError(Reason.KEY)
         return self._connect(ai.kind, key)
+
+    def answer(self, messages: list[Message], *, app: dict | None = None, **more):
+        """The one way in for every question, from our own window (app=None) and from other apps."""
+        day = self.settings.get("daily_limit")
+        return answer_within_limits(
+            self.gateway,
+            self.usage,
+            messages,
+            app=app["name"] if app else "chat",
+            app_id=app["id"] if app else None,
+            per_minute=(self.per_minute, app["tokens_per_minute"]) if app else None,
+            per_day=(self.per_day, day) if day else None,
+            **more,
+        )
 
     # My AIs
 

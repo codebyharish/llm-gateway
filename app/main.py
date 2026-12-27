@@ -14,10 +14,12 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from app import __version__, computer
+from app.app_keys import USUAL_LIMIT
 from app.catalog import KINDS
 from app.core import Core, Refused
 from app.errors import ProviderError, Reason
 from app.keys import BadKey
+from app.openai_api import openai_api
 from app.providers.base import Message
 from app.providers.ollama import Ollama
 from app.router import Broke, Failed, Finished, Said, Started, Waiting
@@ -64,6 +66,15 @@ class ChangeSettings(BaseModel):
 
 class Download(BaseModel):
     model: str
+
+
+class NewApp(BaseModel):
+    name: str = Field(min_length=1, max_length=40)
+    tokens_per_minute: int = Field(USUAL_LIMIT, ge=1, le=100_000_000)
+
+
+class ChangeApp(BaseModel):
+    tokens_per_minute: int = Field(ge=1, le=100_000_000)
 
 
 class Link(BaseModel):
@@ -241,7 +252,7 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
         )
         said, about = [], {"state": "stopped"}
         messages = [Message(m.role, m.content) for m in request.messages if m.content]
-        events = core.gateway.answer(messages, previous_ai=previous, only_ai=request.ask_ai)
+        events = core.answer(messages, previous_ai=previous, only_ai=request.ask_ai)
         try:
             async with aclosing(events) as feed:
                 async for event in feed:
@@ -284,6 +295,29 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
     async def delete_chat(chat_id: str):
         core.chats.delete(chat_id)
         return {"ok": True}
+
+    # Connect other apps
+
+    @app.get("/api/apps")
+    async def apps():
+        return {"address": f"http://127.0.0.1:{port}/v1", "apps": core.apps.all()}
+
+    @app.post("/api/apps")
+    async def new_app(new: NewApp):
+        _, key = core.apps.create(new.name.strip() or "App", new.tokens_per_minute)
+        return {"key": key, "apps": core.apps.all()}
+
+    @app.patch("/api/apps/{app_id}")
+    async def change_app(app_id: str, new: ChangeApp):
+        core.apps.set_limit(app_id, new.tokens_per_minute)
+        return core.apps.all()
+
+    @app.delete("/api/apps/{app_id}")
+    async def delete_app(app_id: str):
+        core.apps.delete(app_id)
+        return core.apps.all()
+
+    app.include_router(openai_api(core.apps.find, core.answer, core.ais.all))
 
     # Settings and my data
 

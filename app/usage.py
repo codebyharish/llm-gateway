@@ -54,5 +54,13 @@ class SqliteUsage:
         marks = ",".join("?" * len(COLUMNS))
         self._db.run(f"INSERT INTO usage ({','.join(COLUMNS)}) VALUES ({marks})", as_row(record))
 
+    def tokens_since(self, moment: float) -> int:
+        row = self._db.one(
+            """SELECT COALESCE(SUM(COALESCE(input_tokens, 0) + COALESCE(output_tokens, 0)), 0) AS n
+               FROM usage WHERE at >= ? AND saved_answer = 0""",
+            (moment,),
+        )
+        return row["n"]
+
     def recent(self, limit: int = 50) -> list[dict]:
         return self._db.all("SELECT * FROM usage ORDER BY at DESC, id DESC LIMIT ?", (limit,))

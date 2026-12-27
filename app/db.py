@@ -32,6 +32,14 @@ CREATE TABLE IF NOT EXISTS ais (
     key_problem INTEGER NOT NULL DEFAULT 0,
     free_plan INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS apps (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    key_hash TEXT NOT NULL UNIQUE,
+    last_four TEXT NOT NULL,
+    tokens_per_minute INTEGER NOT NULL,
+    created REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS chats (
     id TEXT PRIMARY KEY,
@@ -61,7 +69,7 @@ class Database:
         self._db.execute("PRAGMA secure_delete = ON")  # deleted chats are wiped, not only hidden
         self._db.executescript(SCHEMA)
 
-    def run(self, sql: str, values: tuple = ()) -> int:
+    def run(self, sql: str, values: tuple | dict = ()) -> int:
         with self._lock:
             return self._db.execute(sql, values).rowcount
 

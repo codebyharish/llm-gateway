@@ -73,6 +73,18 @@ def too_long(name: str, longer: str | None) -> str:
     return f"{text} Start a new chat, or send a shorter message."
 
 
+def own_limit(app: str, seconds: float) -> str:
+    return (
+        f"{app} reached the tokens-per-minute limit you gave it. There is room again in "
+        f"{wait_time(seconds)}. You can raise the limit in Connect other apps."
+    )
+
+
+OWN_LIMIT_TOO_SMALL = (
+    "This message alone is bigger than the tokens-per-minute limit of this app. "
+    "Raise the limit in Connect other apps, or send less text."
+)
+DAILY_LIMIT = "Your daily limit is used up. You can raise it in Settings, or wait until tomorrow."
 BAD_REQUEST = "{name} could not read this message. Change it a little and send it again."
 STOPPED_EARLY = "{name} stopped before finishing. This is only part of the answer."
 CUT_SHORT = "The answer reached the length limit of {name}. Ask it to continue."
