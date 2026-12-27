@@ -19,12 +19,18 @@ def why(name: str, reason: Reason) -> str:
     return _WHY[reason].format(name=name)
 
 
+def _inside(sentence_part: str) -> str:
+    """ "This computer" is a name, but in the middle of a sentence it needs a small t."""
+    return sentence_part.replace("This computer", "this computer", 1)
+
+
 def _join(parts: list[str]) -> str:
+    parts = parts[:1] + [_inside(p) for p in parts[1:]]
     return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
 
 
 def switched(skipped: list[tuple[str, Reason]], answered_by: str) -> str:
-    return f"{_join([why(n, r) for n, r in skipped])}, so {answered_by} answered."
+    return f"{_join([why(n, r) for n, r in skipped])}, so {_inside(answered_by)} answered."
 
 
 def wait_time(seconds: float) -> str:
@@ -61,7 +67,7 @@ def nobody_answered(
 
 
 def too_long(name: str, longer: str | None) -> str:
-    text = f"This chat is too long for {name}."
+    text = f"This chat is too long for {_inside(name)}."
     if longer:
         return f"{text} {longer} accepts longer messages."
     return f"{text} Start a new chat, or send a shorter message."
@@ -69,4 +75,4 @@ def too_long(name: str, longer: str | None) -> str:
 
 BAD_REQUEST = "{name} could not read this message. Change it a little and send it again."
 STOPPED_EARLY = "{name} stopped before finishing. This is only part of the answer."
-CUT_SHORT = "The answer reached {name}'s length limit. Ask it to continue."
+CUT_SHORT = "The answer reached the length limit of {name}. Ask it to continue."
