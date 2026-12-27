@@ -77,6 +77,8 @@ export type About = {
   ai_name?: string
   model?: string
   note?: string | null
+  at?: number
+  saved?: boolean
   hidden?: { text: string; label: string }[]
   message?: string | null
 }
@@ -100,5 +102,6 @@ export type OllamaFacts = {
   installed: string[]
   memory_gb: number
   free_gb: number
+  similar: { model: string; ready: boolean }
   choices: { id: string; download_gb: number; about: string; problem: string | null }[]
 }

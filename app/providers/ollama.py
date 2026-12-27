@@ -8,7 +8,7 @@ import httpx
 
 from app.errors import ProviderError, Reason
 from app.providers.base import Chunk, End, Message, Model, Text, Thinking
-from app.providers.http import get_json, lines
+from app.providers.http import get_json, lines, network_errors
 from app.providers.read_error import read_error
 
 ADDRESS = "http://127.0.0.1:11434"
@@ -79,6 +79,20 @@ class Ollama:
             for m in await self.installed()
             if "completion" in m.get("capabilities", ["completion"])
         ]
+
+    async def embed(self, model: str, text: str) -> list[float]:
+        """The text as a list of numbers. Gives up quickly, because somebody is waiting for an answer."""
+        wait = httpx.Timeout(5, connect=0.3)
+        async with network_errors():
+            reply = await self._client.post(
+                f"{self._address}/api/embed", json={"model": model, "input": text}, timeout=wait
+            )
+            if reply.status_code != 200:
+                raise read_error(reply.status_code, reply.headers, reply.content)
+            try:
+                return reply.json()["embeddings"][0]
+            except (ValueError, KeyError, IndexError):
+                raise ProviderError(Reason.DOWN) from None
 
     async def download(self, model: str) -> AsyncIterator[dict]:
         """Yields {"done": bytes, "total": bytes} while the model downloads."""

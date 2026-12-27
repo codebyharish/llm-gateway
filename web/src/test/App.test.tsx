@@ -122,3 +122,32 @@ test('an answer cannot run code, load pictures or open strange links', () => {
 test('the chart top is a round number just above the biggest bar', () => {
   expect([0, 5, 6, 32, 50, 51, 999].map(roundUp)).toEqual([5, 5, 8, 40, 50, 80, 1000])
 })
+
+test('a saved answer is labelled, and Ask again asks the AI', async () => {
+  chat = () =>
+    lines(
+      { type: 'chat', chat_id: 'x', saved: true },
+      { type: 'started', ai_id: 'gemini', ai_name: 'Gemini', at: 1766842800, saved: true },
+      { type: 'said', text: 'It calls itself.' },
+      { type: 'finished', message: null },
+    )
+  render(<App />)
+  await ask('What is recursion?')
+  expect(await screen.findByText(/Saved answer/)).toBeVisible()
+  await userEvent.click(screen.getByRole('button', { name: 'Ask again' }))
+  await waitFor(() => expect(calls.filter((c) => c.path === '/chat').map((c) => c.body.fresh)).toEqual([false, true]))
+})
+
+test('what was hidden is shown', async () => {
+  chat = () =>
+    lines(
+      { type: 'chat', chat_id: 'x', saved: true },
+      { type: 'started', ai_id: 'gemini', ai_name: 'Gemini', hidden: [{ text: 'a@x.com', label: '[email 1]' }] },
+      { type: 'said', text: 'Done' },
+      { type: 'finished', message: null },
+    )
+  render(<App />)
+  await ask('I am a@x.com')
+  await userEvent.click(await screen.findByText('1 private detail was hidden from Gemini'))
+  expect(screen.getByText('[email 1]')).toBeVisible()
+})

@@ -26,13 +26,15 @@ const Turn = memo(({ message, retry }: { message: Message; retry?: () => void })
       )}
       <div className="mt-2 flex flex-wrap items-center gap-x-1 text-sm text-muted">
         <span className="flex-1">
+          {about.saved && <strong className="font-semibold text-ink">Saved answer. </strong>}
           Answered by {about.ai_name ?? 'an AI you removed'}
+          {about.saved && about.at && ` on ${new Date(about.at * 1000).toLocaleDateString('en-IN', { day: 'numeric', month: 'long' })}`}
           {about.model && <span className="max-sm:hidden">, {about.model}</span>}
         </span>
         <CopyButton text={() => message.content} />
         {retry && (
           <Button look="quiet" className="px-2 text-sm" onClick={retry}>
-            Retry
+            {about.saved ? 'Ask again' : 'Retry'}
           </Button>
         )}
       </div>
