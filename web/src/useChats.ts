@@ -55,7 +55,7 @@ export function useChats(afterAnswer: () => void) {
     setCurrentId(id)
   }
 
-  async function run(id: string, messages: Message[], ask_ai?: string) {
+  async function run(id: string, messages: Message[], fresh = false, ask_ai?: string) {
     const stop = new AbortController()
     stops.current[id] = stop
     change(id, () => ({ id, messages, busy: 'waiting' }))
@@ -72,7 +72,7 @@ export function useChats(afterAnswer: () => void) {
     }
     let failed: Chat['failed']
     try {
-      const body = { chat_id: id, messages, ask_ai }
+      const body = { chat_id: id, messages, fresh, ask_ai }
       for await (const event of stream<ChatEvent>('/chat', body, stop.signal)) {
         if (event.type === 'chat') refresh()
         else if (event.type === 'waiting') change(id, (c) => ({ ...c, waitingFor: event.name }))
@@ -113,7 +113,7 @@ export function useChats(afterAnswer: () => void) {
     retry: (ask_ai?: string) => {
       const last = current.messages.at(-1)
       const kept = last?.role === 'assistant' ? current.messages.slice(0, -1) : current.messages
-      run(currentId, kept, ask_ai)
+      run(currentId, kept, true, ask_ai)
     },
     stop: () => stops.current[currentId]?.abort(),
     remove: async (id: string) => {

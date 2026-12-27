@@ -1,5 +1,6 @@
 import { type ReactNode, useState } from 'react'
 import { api, sayProblem } from './api'
+import { SimilarQuestions } from './SimilarQuestions'
 import type { Settings } from './types'
 import { Button, Confirm, Notice, Page, Switch } from './ui'
 
@@ -59,6 +60,16 @@ export function SettingsScreen({ settings, version, onChange, onDeleted }: {
           on={settings.hide_private}
           onChange={(hide_private) => change({ hide_private })}
         />
+
+        <div className="flex flex-col gap-3">
+          <Switch
+            label="Reuse saved answers"
+            help="When a new chat starts with a question you asked before, you get the saved answer at once and use no tokens. It is marked as a saved answer, and Ask again gets a new one. Works only while Save chats is on."
+            on={settings.reuse_answers}
+            onChange={(reuse_answers) => change({ reuse_answers })}
+          />
+          {settings.reuse_answers && <SimilarQuestions />}
+        </div>
 
         <DailyLimit value={settings.daily_limit} onChange={(daily_limit) => change({ daily_limit })} />
 

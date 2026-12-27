@@ -45,6 +45,10 @@ def said(events):
     return "".join(e["text"] for e in events if e["type"] == "said")
 
 
+def started_event(events):
+    return next(e for e in events if e["type"] == "started")
+
+
 def note(events):
     return next(e["note"] for e in events if e["type"] == "started")
 

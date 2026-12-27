@@ -24,6 +24,7 @@ from app.privacy.hide import hide
 from app.providers.base import Message
 from app.providers.ollama import Ollama
 from app.router import Broke, Failed, Finished, Said, Started, Waiting
+from app.saved import answers
 from app.security import LocalOnly
 
 WEB = Path(__file__).parent.parent / "web" / "dist"
@@ -39,6 +40,7 @@ class ChatRequest(BaseModel):
     chat_id: str | None = Field(None, max_length=64)
     messages: list[ChatMessage] = Field(min_length=1)
     ask_ai: str | None = None
+    fresh: bool = False  # Retry and Ask again: never use a saved answer
 
 
 class NewAI(BaseModel):
@@ -205,13 +207,15 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
     async def ollama_facts():
         try:
             installed = [m.id for m in await ollama.models()]
+            names = {m["name"].removesuffix(":latest") for m in await ollama.installed()}
             running = True
         except ProviderError:
-            installed, running = [], False
+            installed, names, running = [], set(), False
         memory, disk = computer.memory_gb(), computer.free_disk_gb()
         return {
             "found": running or computer.ollama_program() is not None, "running": running,
             "installed": installed, "memory_gb": round(memory, 1), "free_gb": round(disk, 1),
+            "similar": {"model": answers.MODEL, "ready": answers.MODEL in names},
             "choices": computer.choices(memory, disk),
         }  # fmt: skip
 
@@ -225,7 +229,7 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
 
     @app.post("/api/ollama/download")
     async def ollama_download(wanted: Download):
-        if wanted.model not in {m.id for m in computer.LOCAL_MODELS}:
+        if wanted.model not in {answers.MODEL, *(m.id for m in computer.LOCAL_MODELS)}:
             return problem("This app cannot download that model.")
 
         async def events():
@@ -257,7 +261,19 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
         previous = next(
             (m.about.get("ai_id") for m in reversed(request.messages) if m.role == "assistant"), None
         )
-        said, about = [], {"state": "stopped"}
+        first = request.messages[0]
+        if len(request.messages) == 1 and first.role == "user" and not request.fresh and not request.ask_ai:
+            if saved := await core.saved_answer(first.content, chat_id):
+                keys = ("ai_id", "ai_name", "model", "at", "hidden")
+                about = {k: saved.about[k] for k in keys if k in saved.about} | {"saved": True}
+                yield {"type": "started", **about}
+                yield {"type": "said", "text": saved.text}
+                yield {"type": "finished", "message": None}
+                if keep:
+                    answer = {"role": "assistant", "content": saved.text, "about": about | {"state": "done"}}
+                    core.chats.add_answer(chat_id, 1, answer)
+                return
+        said, about = [], {"state": "stopped", "at": round(time.time())}
         messages = [Message(m.role, m.content) for m in request.messages if m.content]
         events = core.answer(messages, previous_ai=previous, only_ai=request.ask_ai)
         try:

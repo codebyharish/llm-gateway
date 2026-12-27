@@ -2,6 +2,7 @@
 
 import asyncio
 import ssl
+import time
 from collections.abc import Callable
 from functools import cache
 
@@ -20,9 +21,12 @@ from app.limits.guard import answer_within_limits
 from app.limits.hold_settle import TokensPerMinute
 from app.privacy.hide import HidingProvider
 from app.providers.base import Message, Provider, Text
+from app.providers.ollama import Ollama
 from app.router import AI, Gateway
+from app.saved import answers
+from app.saved.answers import Embed, Saved, SavedAnswers
 from app.settings import Settings
-from app.usage import SqliteUsage
+from app.usage import Record, SqliteUsage
 
 Connect = Callable[[str, str | None], Provider]
 
@@ -41,7 +45,7 @@ class Refused(Exception):
 
 
 class Core:
-    def __init__(self, db: Database, keys: KeyStore, connect: Connect | None = None):
+    def __init__(self, db: Database, keys: KeyStore, connect: Connect | None = None, embed: Embed | None = None):
         self.db = db
         self.keys = keys
         self.ais = AIStore(db)
@@ -62,6 +66,8 @@ class Core:
         self._connect = connect or (
             lambda kind, key: catalog.connect(kind, key, self._online, self._local)
         )
+        ollama = Ollama(self._local)
+        self.saved = SavedAnswers(db, embed or (lambda text: ollama.embed(answers.MODEL, text)))
         self.gateway = Gateway(
             ais=self.ais.all,
             connect=self.connect,
@@ -98,6 +104,20 @@ class Core:
             per_day=(self.per_day, day) if day else None,
             **more,
         )
+
+    async def saved_answer(self, question: str, chat_id: str) -> Saved | None:
+        if not self.settings.get("reuse_answers"):
+            return None
+        began = time.monotonic()
+        saved = await self.saved.find(question, chat_id)
+        if saved:
+            took = round((time.monotonic() - began) * 1000)
+            name, model = saved.about.get("ai_name"), saved.about.get("model")
+            self.usage.add(Record(
+                app="chat", outcome="ok", ai_name=name, model=model, cost=0.0, saved_answer=True,
+                first_word_ms=took, total_ms=took,
+            ))  # fmt: skip
+        return saved
 
     # My AIs
 

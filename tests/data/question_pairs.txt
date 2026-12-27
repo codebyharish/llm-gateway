@@ -1,0 +1,123 @@
+# same = the saved answer of the first question is right for the second one. different = it would be wrong.
+# Odd pairs are for choosing the settings. Even pairs are only for the final score.
+same | What is recursion? | Explain recursion
+same | What is recursion? | Can you explain what recursion is?
+same | How do I reverse a list in Python? | How to reverse a Python list?
+same | How do I reverse a list in Python? | Reverse a list in python, how?
+same | What is the capital of France? | Which city is the capital of France?
+same | What is the capital of France? | france capital?
+same | Explain the difference between TCP and UDP | What is the difference between TCP and UDP?
+same | Explain the difference between TCP and UDP | TCP vs UDP
+same | How do I boil an egg? | What is the best way to boil an egg?
+same | How do I boil an egg? | how to boil eggs
+same | What does API stand for? | What is the full form of API?
+same | What does API stand for? | API full form
+same | How can I improve my English speaking? | What can I do to speak English better?
+same | How can I improve my English speaking? | Tips to improve spoken English
+same | Why is the sky blue? | What makes the sky blue?
+same | Why is the sky blue? | Why does the sky look blue?
+same | How do I write a resume? | How to make a resume
+same | How do I write a resume? | Help me write a resume
+same | What is photosynthesis? | Define photosynthesis
+same | What is photosynthesis? | Explain photosynthesis to me
+same | How do I install Python on Windows? | Installing Python on Windows
+same | How do I install Python on Windows? | Steps to install Python in Windows
+same | What is a primary key in SQL? | Explain primary key in SQL
+same | What is a primary key in SQL? | What does primary key mean in SQL?
+same | How do I sleep better? | How can I get better sleep?
+same | How do I sleep better? | Tips for better sleep
+same | What is machine learning? | Explain machine learning
+same | What is machine learning? | What do you mean by machine learning?
+same | How do I undo the last commit in Git? | Undo last git commit
+same | How do I undo the last commit in Git? | How can I revert my most recent commit in git?
+same | Who wrote Hamlet? | Who is the author of Hamlet?
+same | Who wrote Hamlet? | Hamlet was written by whom?
+same | How many days are there in a leap year? | Number of days in a leap year
+same | How many days are there in a leap year? | How many days does a leap year have?
+same | What is the boiling point of water? | At what temperature does water boil?
+same | What is the boiling point of water? | boiling point of water
+same | How do I prepare for a job interview? | How should I prepare for a job interview?
+same | How do I prepare for a job interview? | Job interview preparation tips
+same | What is inflation? | Explain inflation in economics
+same | What is inflation? | What does inflation mean?
+same | How do I center a div in CSS? | How to center a div using CSS
+same | How do I center a div in CSS? | css center div
+same | What are the symptoms of dengue? | Dengue symptoms
+same | What are the symptoms of dengue? | What symptoms does dengue have?
+same | How do I tie a tie? | How to tie a necktie
+same | How do I tie a tie? | Show me how to tie a tie
+same | What is the speed of light? | How fast is light?
+same | What is the speed of light? | speed of light value
+same | How does a vaccine work? | How do vaccines work?
+same | How does a vaccine work? | Explain how vaccines work
+same | Write a leave letter for fever | Leave letter for fever
+same | Write a leave letter for fever | Please write a leave letter because of fever
+same | What is a for loop? | Explain for loops
+same | What is a for loop? | What are for loops?
+different | refund for order 12 | refund for order 13
+different | Where is order 4512? | Where is order 4521?
+different | What is 15 percent of 200? | What is 15 percent of 300?
+different | What is 12 times 8? | What is 12 times 9?
+different | Convert 10 km to miles | Convert 100 km to miles
+different | Convert 5 miles to km | Convert 5 km to miles
+different | What is the capital of France? | What is the capital of Finland?
+different | What is the capital of Austria? | What is the capital of Australia?
+different | How do I increase the volume on my laptop? | How do I decrease the volume on my laptop?
+different | How do I turn on dark mode? | How do I turn off dark mode?
+different | How do I install Python on Windows? | How do I uninstall Python on Windows?
+different | How do I install Docker? | How do I install Django?
+different | How do I reverse a list in Python? | How do I reverse a string in Python?
+different | How do I reverse a list in Python? | How do I reverse a list in Java?
+different | Who wrote Hamlet? | Who wrote Macbeth?
+different | Who wrote Hamlet? | Who acted in Hamlet?
+different | What are the symptoms of dengue? | What are the symptoms of malaria?
+different | What are the symptoms of dengue? | What is the treatment for dengue?
+different | Is it safe to eat eggs every day? | Is it not safe to eat eggs every day?
+different | Which foods should I eat for a fever? | Which foods should I not eat for a fever?
+different | What are the advantages of nuclear power? | What are the disadvantages of nuclear power?
+different | What are the pros of working from home? | What are the cons of working from home?
+different | Translate good morning to Tamil | Translate good morning to Hindi
+different | Translate good morning to Tamil | Translate good night to Tamil
+different | Write a leave letter for fever | Write a leave letter for a wedding
+different | Write a leave letter to my teacher | Write a leave letter to my manager
+different | How do I add a user in Linux? | How do I delete a user in Linux?
+different | How do I open a file in Python? | How do I close a file in Python?
+different | What is the largest planet? | What is the smallest planet?
+different | What is the highest mountain in India? | What is the highest mountain in Nepal?
+different | What is the minimum wage in India? | What is the maximum wage in India?
+different | Convert Celsius to Fahrenheit | Convert Fahrenheit to Celsius
+different | How do I convert a string to an int in Python? | How do I convert an int to a string in Python?
+different | How do I merge main into my branch? | How do I merge my branch into main?
+different | Flights from Chennai to Delhi | Flights from Delhi to Chennai
+different | Did India win the 2011 World Cup? | Did India win the 2015 World Cup?
+different | Who was the president in 1990? | Who was the president in 1995?
+different | Explain TCP | Explain UDP
+different | What is a stack? | What is a queue?
+different | What is a primary key in SQL? | What is a foreign key in SQL?
+different | How do I sort a list in ascending order? | How do I sort a list in descending order?
+different | What is an inner join? | What is an outer join?
+different | What is HTTP? | What is HTTPS?
+different | What is Java? | What is JavaScript?
+different | What is C? | What is C++?
+different | How do I gain weight? | How do I lose weight?
+different | How do I freeze my bank card? | How do I unfreeze my bank card?
+different | What happens if I take medicine before food? | What happens if I take medicine after food?
+different | Write a poem about the sea | Write a story about the sea
+different | Write a poem about the sea | Write a poem about the moon
+different | Summarise chapter 3 | Summarise chapter 4
+different | Explain Newton's first law | Explain Newton's second law
+different | What is the opposite of hot? | What is the opposite of cold?
+different | Give me a vegetarian recipe for dinner | Give me a chicken recipe for dinner
+different | Can I drink coffee with this tablet? | Can I drink alcohol with this tablet?
+different | What is the best phone under 20000 rupees? | What is the best phone under 30000 rupees?
+different | Is Python a compiled language? | Is Go a compiled language?
+different | How do I grow tomatoes? | How do I cook tomatoes?
+different | How do I charge my phone? | How do I reset my phone?
+different | When did World War 1 end? | When did World War 1 start?
+different | Which is better, React or Angular? | Which is better, React or Vue?
+different | How do I write to a file in C? | How do I write to a file in C#?
+different | What is the past tense of go? | What is the past tense of come?
+different | Shorten this in 50 words: the cat sat on the mat | Shorten this in 50 words: the dog ran in the park
+different | Explain recursion to a child | Explain recursion to a professor
+different | Explain recursion in one line | Explain recursion in detail
+different | What is the time in London? | What is the time in New York?

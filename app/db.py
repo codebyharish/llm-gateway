@@ -54,6 +54,10 @@ CREATE TABLE IF NOT EXISTS messages (
     about TEXT NOT NULL DEFAULT '{}',  -- which AI answered, the switch note, and so on
     PRIMARY KEY (chat_id, place)
 );
+CREATE TABLE IF NOT EXISTS question_vectors (  -- the first question of a chat, as numbers
+    chat_id TEXT PRIMARY KEY REFERENCES chats (id) ON DELETE CASCADE,
+    vector BLOB NOT NULL
+);
 """
 
 

@@ -143,6 +143,26 @@ stays high and precision falls, because every long number is now a "phone".
 20. The score is 95% precision and 99% recall. Why should nobody trust that number too much?
 21. What went wrong with the first version on very long text?
 
+## Step 8. Reuse saved answers
+
+**Problem.** Ten kids ask "what's for lunch?" and the cook makes the same answer ten times.
+
+**How we solved it.** The helper looks in the notebook of old answers first. A small AI turns each question into
+768 numbers, and similar questions get similar numbers. But "Flights from Chennai to Delhi" and "Flights from
+Delhi to Chennai" are 0.998 alike! So the numbers only suggest, and a word check must also say yes: the same
+important words in the same order. When in doubt, the helper asks the cook.
+
+**Read.** `app/saved/same_question.py`, then `app/saved/answers.py`.
+
+**Break it.** In `answers.py`, remove `same_question(...) and` and run `tests/test_saved_answers.py`. Order 13 now
+gets the refund answer of order 12.
+
+**Interview questions**
+
+22. Why not just raise the similarity limit until there are no wrong answers?
+23. The app finds only about half of the repeated questions. Why is that fine?
+24. Why reuse only the first question of a chat?
+
 ---
 
 ## Answers
@@ -180,3 +200,8 @@ stays high and precision falls, because every long number is now a "phone".
     test needs lines from other people. The rules were not changed after the first score.
 21. One pattern tried every start and every length, so the time grew with the square of the text. A 100,000
     letter paste froze the app. We capped the lengths, and a test now fails if any strange text is slow.
+22. The wrong pairs can score higher than the right ones (0.998 for the flights). At 0.95, 5 of 33 wrong answers
+    were still reused in the second half of our pairs, and only 14 of 27 good ones. No limit separates them.
+23. The two mistakes do not cost the same. Missing a repeat costs a few seconds. A wrong answer costs trust. The
+    script found 0 wrong of 67, on pairs that we wrote ourselves, so real users may still find one.
+24. A later question like "why?" depends on what was said before, so the same words can need another answer.
