@@ -17,7 +17,7 @@ from pathlib import Path
 import httpx
 import uvicorn
 
-from app.catalog import KINDS
+from app.catalog import KINDS, WAITING
 from app.core import Core
 from app.db import Database
 from app.main import create_app
@@ -69,6 +69,7 @@ def ask(http, messages, **more) -> dict:
 
 def main() -> int:
     keys = env_keys()
+    KINDS.update({name: kind for name, kind in WAITING.items() if name in keys})
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
         core, server, http = serve(folder)
         for kind in KINDS.values():

@@ -7,7 +7,7 @@ from functools import cache
 
 import httpx
 
-from app import catalog, explain
+from app import catalog, explain, prices
 from app.ai_store import AIStore
 from app.app_keys import AppKeys
 from app.chats import Chats
@@ -67,7 +67,7 @@ class Core:
             usage=self.usage,
             cooldowns=self.cooldowns,
             key_refused=lambda ai_id: self.ais.change(ai_id, key_problem=True),
-            price=lambda ai, i, o: 0.0 if ai.free_plan else None,
+            price=prices.cost,
         )
 
     async def close(self) -> None:
