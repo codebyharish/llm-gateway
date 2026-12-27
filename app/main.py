@@ -13,7 +13,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from app import __version__, computer, explain
+from app import __version__, computer, explain, updates
 from app.app_keys import USUAL_LIMIT
 from app.catalog import KINDS
 from app.core import Core, Refused
@@ -361,6 +361,10 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
         for name in new.model_fields_set:
             core.settings.set(name, getattr(new, name))
         return core.settings.all()
+
+    @app.post("/api/updates")
+    async def check_updates():
+        return await updates.check(core._online)
 
     @app.post("/api/export")
     async def export():

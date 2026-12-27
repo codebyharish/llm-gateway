@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from 'react'
-import { api, sayProblem } from './api'
+import { api, openLink, sayProblem } from './api'
 import { SimilarQuestions } from './SimilarQuestions'
 import type { Settings } from './types'
 import { Button, Confirm, Notice, Page, Switch } from './ui'
@@ -98,6 +98,7 @@ export function SettingsScreen({ settings, version, onChange, onDeleted }: {
 
         <Part title="About">
           <p className="text-muted">LLM Gateway version {version}. Your keys and chats are never sent to us.</p>
+          <Updates />
         </Part>
       </div>
       {deleting && (
@@ -117,6 +118,36 @@ export function SettingsScreen({ settings, version, onChange, onDeleted }: {
         </Confirm>
       )}
     </Page>
+  )
+}
+
+function Updates() {
+  type Found = { state: 'new' | 'latest' | 'unknown'; message: string; page?: string }
+  const [found, setFound] = useState<Found | null>(null)
+  const [busy, setBusy] = useState(false)
+  const check = async () => {
+    setBusy(true)
+    try {
+      setFound(await api<Found>('POST', '/updates'))
+    } catch (error) {
+      setFound({ state: 'unknown', message: sayProblem(error) })
+    }
+    setBusy(false)
+  }
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-3">
+      <Button onClick={check} busy={busy}>
+        {busy ? 'Checking' : 'Check for updates'}
+      </Button>
+      {found && !busy && (
+        <Notice kind={found.state === 'latest' ? 'good' : found.state === 'new' ? 'info' : 'problem'}>{found.message}</Notice>
+      )}
+      {found?.page && !busy && (
+        <Button look="main" onClick={() => openLink(found.page!)}>
+          Open the download page
+        </Button>
+      )}
+    </div>
   )
 }
 

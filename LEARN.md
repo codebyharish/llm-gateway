@@ -163,6 +163,26 @@ gets the refund answer of order 12.
 23. The app finds only about half of the repeated questions. Why is that fine?
 24. Why reuse only the first question of a chat?
 
+## Step 9. The setup file
+
+**Problem.** Our canteen works only in our own kitchen, because it needs our tools (Python, Node). Nobody else
+can open one.
+
+**How we solved it.** We pack the whole kitchen in one box. PyInstaller puts the app and its own small Python in
+a folder. Inno Setup turns that folder into one file that installs it, makes a Start menu shortcut and can remove
+it again. Chats and keys live outside the box, so a new box never throws them away.
+
+**Read.** `installer/build.py`, `installer/setup.iss`, then `app/clean_up.py`.
+
+**Break it.** In `app/clean_up.py`, replace the loop over file names with "delete the folder" and run
+`tests/test_install.py`. The test puts a photo in that folder, and it is gone.
+
+**Interview questions**
+
+25. Why does the app install without an admin password?
+26. The first build took some Windows files from a Java folder. Why is that a problem, and what was the fix?
+27. Why does Windows warn people about this file, and what can be done?
+
 ---
 
 ## Answers
@@ -205,3 +225,8 @@ gets the refund answer of order 12.
 23. The two mistakes do not cost the same. Missing a repeat costs a few seconds. A wrong answer costs trust. The
     script found 0 wrong of 67, on pairs that we wrote ourselves, so real users may still find one.
 24. A later question like "why?" depends on what was said before, so the same words can need another answer.
+25. It installs only for the current user, inside that user's own folder. Only shared places need an admin.
+26. The same code would give a different file on each computer, and the wrong file version can crash. The build
+    now gives PyInstaller a PATH with only the Windows folders.
+27. The file is not signed and is new, so Windows has no reason to trust it yet. Signing helps. Until then we
+    publish the SHA-256, so people can check that they have the same file that we made.
