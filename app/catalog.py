@@ -6,7 +6,7 @@ import httpx
 
 from app.providers import gemini
 from app.providers.base import Provider
-from app.providers.ollama import Ollama
+from app.providers.ollama import ADDRESS, Ollama
 from app.providers.openai_format import OpenAIFormat
 
 
@@ -97,10 +97,12 @@ def leaves_this_computer(kind: str, model: str) -> bool:
     return KINDS[kind].needs_key or model.endswith("cloud")
 
 
-def connect(kind: str, key: str | None, online: httpx.AsyncClient, local: httpx.AsyncClient) -> Provider:
+def connect(
+    kind: str, key: str | None, online: httpx.AsyncClient, local: httpx.AsyncClient, ollama_address: str | None = None
+) -> Provider:
     if kind in _ADDRESSES:
         lister = gemini.list_models if kind == "gemini" else None
         return OpenAIFormat(online, _ADDRESSES[kind], key or "", lister)
     if kind == "ollama":
-        return Ollama(local)
+        return Ollama(local, ollama_address or ADDRESS)
     raise KeyError(kind)
