@@ -76,6 +76,7 @@ own tests, so I can delete the code and write it again for practice:
 - `app/keys.py`: Windows Credential Manager. `app/security.py`: keeps websites out
 - `app/core.py`: puts the parts together. `app/main.py`: web endpoints
 - `app/limits/`: hold and settle. `app/openai_api.py` and `app/app_keys.py`: the door for other apps
+- `app/privacy/`: finds private details and swaps them for labels. `tools/score.py`: precision and recall
 - `app/prices.json`: prices with the date they were checked
 - `app/window.py`: opens the window. `web/src/`: the screens. `web/src/tokens.css`: colours and fonts
 - `tests/fakes.py`: the pretend AIs. They are never part of the app
@@ -211,7 +212,7 @@ write "waiting for Harish" beside the step and go on to the next one.
 - [x] **6. More AIs and the Usage screen.** Groq and OpenRouter wait for keys, see `WAITING` in
       `app/catalog.py`. OpenAI and Anthropic need paid keys.
       *Done when:* every AI shown in the app has answered a real message and has tests.
-- [ ] **7. Hide private data.** Optional switch that replaces emails, Indian phone numbers and API keys
+- [x] **7. Hide private data.** Optional switch that replaces emails, Indian phone numbers and API keys
       before a message leaves. The user sees what was hidden.
       *Done when:* a script tests 100 or more labelled lines and prints precision, recall and misses.
 - [ ] **8. Reuse old answers (semantic cache).** The exact same question first, then similar questions
@@ -252,6 +253,7 @@ built yet. Don't call this "production-grade" or "enterprise".
 - Tests: `.venv\Scripts\python -m pytest -q`
 - Real AIs, using the keys in `.env`: `.venv\Scripts\python -m tools.check_real_ais`
 - Limits and outside tools, with real AIs: `.venv\Scripts\python -m tools.check_connect`
+- Score of the privacy check: `.venv\Scripts\python -m tools.check_privacy`
 - UI: `cd web`, then `npm test`, `npm run build`, or `npm run dev` beside `.venv\Scripts\python -m tools.dev`
 - Installer: add the command here in step 9
 

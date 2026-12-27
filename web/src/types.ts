@@ -77,6 +77,7 @@ export type About = {
   ai_name?: string
   model?: string
   note?: string | null
+  hidden?: { text: string; label: string }[]
   message?: string | null
 }
 

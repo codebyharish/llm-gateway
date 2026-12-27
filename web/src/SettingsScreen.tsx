@@ -53,6 +53,13 @@ export function SettingsScreen({ settings, version, onChange, onDeleted }: {
           onChange={(save_chats) => change({ save_chats })}
         />
 
+        <Switch
+          label="Hide private details"
+          help="Swaps emails, Indian phone numbers and API keys for labels like [email 1] before a message goes to an online AI. Works for connected apps too. It can miss some, so still check what you send."
+          on={settings.hide_private}
+          onChange={(hide_private) => change({ hide_private })}
+        />
+
         <DailyLimit value={settings.daily_limit} onChange={(daily_limit) => change({ daily_limit })} />
 
         <Part title="My data">

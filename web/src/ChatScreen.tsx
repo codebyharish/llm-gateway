@@ -17,6 +17,7 @@ const Turn = memo(({ message, retry }: { message: Message; retry?: () => void })
   return (
     <div>
       {about.note && <Handover text={about.note} />}
+      {!!about.hidden?.length && <HiddenDetails items={about.hidden} from={about.ai_name!} />}
       <Answer text={message.content} />
       {unfinished && (
         <div className="mt-3">
@@ -45,6 +46,23 @@ function Handover({ text }: { text: string }) {
     <p className="mb-6 flex items-center gap-3.5 text-center text-sm font-semibold text-accent before:h-px before:min-w-4 before:flex-1 before:bg-accent/45 after:h-px after:min-w-4 after:flex-1 after:bg-accent/45">
       {text}
     </p>
+  )
+}
+
+function HiddenDetails({ items, from }: { items: { text: string; label: string }[]; from: string }) {
+  return (
+    <details className="mb-4 text-sm text-muted">
+      <summary className="cursor-pointer">
+        {items.length === 1 ? '1 private detail was' : `${items.length} private details were`} hidden from {from}
+      </summary>
+      <ul className="mt-1.5 flex flex-col gap-1 pl-4">
+        {items.map(({ text, label }) => (
+          <li key={label} className="wrap-anywhere">
+            <span className="text-ink">{text}</span> was sent as <span className="text-ink">{label}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
 

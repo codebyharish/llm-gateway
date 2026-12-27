@@ -1,0 +1,125 @@
+# Each private part is marked like this: <<kind|the private text>>. Kinds: email, phone, key.
+# A line without marks has nothing private in it. All names, numbers and keys are made up.
+My email is <<email|asha.kumar@gmail.com>>, please write to me.
+Send the notes to <<email|ravi_92@yahoo.co.in>> before Monday.
+Contact <<email|hod.cse@college.edu.in>> for the internal marks.
+<<email|priya+college@outlook.com>>
+Email:<<email|test.user-01@sub.domain.co>>.
+Is <<email|a@b.co>> a valid address?
+Please add <<email|KARTHIK@EXAMPLE.COM>> and <<email|meena.s@example.org>> to the group.
+Reply to "<<email|no-reply@bank.example>>" is not possible.
+(<<email|student2026@univ.ac.in>>)
+Write an apology mail to <<email|sir.ramesh@school.edu>> for being late
+mailto:<<email|help@shop.example.in>>?subject=Refund
+The form rejects <<email|john.o_neil@mail.example.com>>, why?
+From: Divya <<<email|divya@startup.io>>>
+My id is <<email|x1y2z3@proton.me>>; my friend's is <<email|abc.def.ghi@zoho.in>>
+என் மின்னஞ்சல் <<email|selvi.r@gmail.com>> க்கு அனுப்பு
+मेरा ईमेल <<email|amit.verma@rediffmail.com>> है
+Change the login from <<email|old.name@corp.example>> to <<email|new.name@corp.example>>
+user=<<email|dev@localhost.test>> failed to sign in
+Her address is <<email|lakshmi at gmail dot com>>, spelled out.
+write to <<email|vikram [at] example [dot] com>>
+My number is <<phone|9876543210>>.
+Call me on <<phone|+91 98765 43210>> after 6.
+WhatsApp <<phone|+919812345678>>
+Phone: <<phone|098765 43210>>
+<<phone|91-9876543210>> is my dad's number
+Ring <<phone|70123 45678>> or <<phone|80987-65432>>
+Mobile no. <<phone|6381234567>>, Chennai
+You can reach the office at <<phone|044-24567890>>.
+Clinic: <<phone|(044) 2456 7890>>
+Landline <<phone|+91 44 2456 7890>>
+Hostel warden <<phone|0422 2345678>>
+Write "call <<phone|987-654-3210>>" on the poster
+My contact is <<phone|0091 9876543210>>
+<<phone|9123456780>> <<phone|9988776655>>
+call <<phone|9876543210>> 2 times
+Draft an SMS to <<phone|7305012345>> saying I will be late
+என் எண் <<phone|9444012345>>
+मेरा नंबर <<phone|+91-7982001122>> है
+Uncle's number:<<phone|8248111222>>;save it
+Tel <<phone|0484 235 6789>>
+<<phone|98 7654 3210>> is how he writes it
+nine eight seven six, no wait, it is <<phone|9 8 7 6 5 4 3 2 1 0>>
+Contact Ram (<<phone|+91 (98765) 43210>>)
+Number: <<phone|9876.543.210>>
+helpline <<phone|1800 425 1234>> is toll free
+OPENAI_API_KEY=<<key|sk-proj-abcDEF1234567890ghiJKL0987654321mnoPQR>>
+My key is <<key|sk-1234567890abcdef1234567890abcdef1234567890abcdef>> and it says 401
+use <<key|sk-ant-api03-AbCdEfGh1234567890_IjKlMnOpQrStUvWxYz-0987654321>> here
+client = Groq(api_key="<<key|gsk_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8S9t0U1v2W3x4>>")
+genai.configure(api_key='<<key|AIzaSyA1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q>>')
+key <<key|AQ.Ab8RN6IxYz1234567890abcdefGHIJKLMNOPqrstuvwxyz01234>> does not work
+Authorization: Bearer <<key|sk-or-v1-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef>>
+git clone https://<<key|ghp_A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8>>@github.com/me/app
+token: <<key|github_pat_11ABCDEFG0abcdefghijkl_MNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz01>>
+HF_TOKEN=<<key|hf_AbCdEfGhIjKlMnOpQrStUvWxYz01234567>>
+aws_access_key_id = <<key|AKIAIOSFODNN7EXAMPLE>>
+aws_secret_access_key = <<key|wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY>>
+slack: <<key|xoxb-123456789012-1234567890123-AbCdEfGhIjKlMnOpQrStUvWx>>
+STRIPE=<<key|sk_live_51AbCdEfGhIjKlMnOpQrStUv>>
+stripe test key <<key|sk_test_4eC39HqLyjWDarjtT1zdp7dc>>
+api_key: "<<key|8f14e45fceea167a5a36dedd4bea2543>>"
+"apiKey": "<<key|b6d767d2f8ed5d21a44b0e5886680cb9>>",
+SECRET_TOKEN='<<key|Zx9Yw8Vu7Ts6Rq5Po4Nm3Lk2Ji1Hg0Fe>>'
+my gateway key <<key|gw-Zk3n8Qx1vB7mW2sT9pL4rY6uD0cF5hJ8aG1eK3iN7oM>> stopped working
+<<key|glpat-AbCdEfGhIjKlMnOpQrSt>> is my GitLab token
+the weather service gave me <<key|3c59dc048e8850243be8079a5c74d079>>, where do I paste it?
+Mail <<email|anu@example.com>> or call <<phone|9001122334>>
+Name: Bala, <<email|bala.m@example.in>>, <<phone|+91 90031 22334>>
+{"email": "<<email|json.user@example.com>>", "phone": "<<phone|9360011223>>"}
+curl -H "x-api-key: <<key|a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6>>" and mail <<email|ops@example.net>>
+Resume: Harini | <<phone|+91 9789012345>> | <<email|harini.dev@example.com>> | Coimbatore
+What is recursion? Keep it short.
+Explain the difference between TCP and UDP.
+My order number is 45821 and it is late.
+refund for order 12
+Order 2026122700045 has not arrived
+The population of India is about 1450000000 people
+Pi is 3.14159265358979
+Convert 1700000000 to a date
+The timestamp is 1766842800000 in milliseconds
+ISBN 978-81-203-4007-7 is the algorithms book
+My Aadhaar has 12 digits like 1234 5678 9012
+A card number has 16 digits: 4111 1111 1111 1111
+PIN code 600001, Chennai
+Flight 6E 2341 at 10:45 on 27-12-2026
+The IP address is 192.168.100.200
+Version 10.0.26300.1 of Windows
+Use @property in Python
+Follow @asha_codes on Instagram
+The decorator @app.get("/health") is not working
+npm install @dnd-kit/core@6.3.1
+pip install fastapi==0.169.0
+git@github.com is refused, what is SSH?
+What does user@ mean in ssh user@host
+Rs 9,87,65,432 is how much in words?
+Add 98765 and 43210
+2^31 is 2147483648
+Matrix: 1 2 3 4 5 6 7 8 9 10
+Score was 98 76 54 in three tests
+roll number 21BCE1234
+register no 9517202104056
+sk-learn is a Python library, right?
+What is an API key, and why keep it secret?
+Set api_key = "YOUR_API_KEY" in the file
+api_key = os.environ["GEMINI_API_KEY"]
+token = get_token()
+The secret of good tea is time
+commit 93b3fbc fixed the bug
+The full commit is 93b3fbc0a1b2c3d4e5f60718293a4b5c6d7e8f90
+UUID 550e8400-e29b-41d4-a716-446655440000
+md5 of empty text is d41d8cd98f00b204e9800998ecf8427e
+Bank account 50100234567890 needs an update
+Transaction id 7123456789 failed
+The number 9999999999 is a big ten digit number
+Add 6000000000 and 7000000000
+My GSTIN is 33ABCDE1234F1Z5
+Emergency number is 112 and the ambulance is 108
+Water boils at 100 C and 212 F
+Tell me about the year 1947-1950
+a formula like x@y is matrix multiplication
+Python's print(9*8*7*6*5) gives 15120
+தமிழில் ஒரு கவிதை எழுது
+मुझे गणित समझाओ

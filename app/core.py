@@ -18,6 +18,7 @@ from app.keys import KeyStore, last_four, tidy_key
 from app.limits.daily import TokensPerDay
 from app.limits.guard import answer_within_limits
 from app.limits.hold_settle import TokensPerMinute
+from app.privacy.hide import HidingProvider
 from app.providers.base import Message, Provider, Text
 from app.router import AI, Gateway
 from app.settings import Settings
@@ -78,7 +79,11 @@ class Core:
         key = self.keys.get(ai.kind)
         if catalog.KINDS[ai.kind].needs_key and not key:
             raise ProviderError(Reason.KEY)
-        return self._connect(ai.kind, key)
+        provider = self._connect(ai.kind, key)
+        return HidingProvider(provider) if self.hides_from(ai) else provider
+
+    def hides_from(self, ai: AI) -> bool:
+        return self.settings.get("hide_private") and catalog.leaves_this_computer(ai.kind, ai.model)
 
     def answer(self, messages: list[Message], *, app: dict | None = None, **more):
         """The one way in for every question, from our own window (app=None) and from other apps."""
