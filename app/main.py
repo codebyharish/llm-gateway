@@ -8,12 +8,12 @@ from contextlib import aclosing, asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from app import __version__, computer
+from app import __version__, computer, explain
 from app.app_keys import USUAL_LIMIT
 from app.catalog import KINDS
 from app.core import Core, Refused
@@ -318,6 +318,16 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
         return core.apps.all()
 
     app.include_router(openai_api(core.apps.find, core.answer, core.ais.all))
+
+    # Usage
+
+    @app.get("/api/usage")
+    async def usage(days: int = Query(7, ge=1, le=366)):
+        rows = [
+            {**row, "why": explain.reason_alone(row["reason"]) if row["reason"] else None}
+            for row in core.usage.recent(50)
+        ]
+        return {**core.usage.summary(days), "recent": rows}
 
     # Settings and my data
 

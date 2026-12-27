@@ -56,9 +56,46 @@ KINDS = {
 }
 
 
+# These speak the same format as Gemini, but they have not answered a real message from us yet. They are not
+# in the app. Put a key in .env, run tools.check_real_ais, and if it works move the entry up into KINDS.
+WAITING = {
+    k.id: k
+    for k in (
+        Kind(
+            id="groq",
+            name="Groq",
+            maker="Groq",
+            default_model="openai/gpt-oss-20b",
+            key_page="https://console.groq.com/keys",
+            steps=(
+                "Open the key page and sign in. The name is Groq with a q. Grok is a different company.",
+                "Press Create API Key, then copy the key.",
+                "Paste it here.",
+            ),
+            free_plan=True,
+        ),
+        Kind(
+            id="openrouter",
+            name="OpenRouter",
+            maker="OpenRouter",
+            default_model="openrouter/free",
+            key_page="https://openrouter.ai/keys",
+            steps=("Open the key page and sign in.", "Press Create Key, then copy the key.", "Paste it here."),
+            free_plan=True,
+        ),
+    )
+}
+_ADDRESSES = {
+    "gemini": gemini.BASE_URL,
+    "groq": "https://api.groq.com/openai/v1",
+    "openrouter": "https://openrouter.ai/api/v1",
+}
+
+
 def connect(kind: str, key: str | None, online: httpx.AsyncClient, local: httpx.AsyncClient) -> Provider:
-    if kind == "gemini":
-        return OpenAIFormat(online, gemini.BASE_URL, key or "", gemini.list_models)
+    if kind in _ADDRESSES:
+        lister = gemini.list_models if kind == "gemini" else None
+        return OpenAIFormat(online, _ADDRESSES[kind], key or "", lister)
     if kind == "ollama":
         return Ollama(local)
     raise KeyError(kind)

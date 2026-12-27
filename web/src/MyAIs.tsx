@@ -187,7 +187,7 @@ function Card({ ai, kind, up, down, onChange }: {
           disabled={busy}
           onClick={() => (models ? setModels(null) : work(async () => setModels(await api('GET', `/ais/${ai.id}/models`))))}
         >
-          Change model
+          {ai.needs_key ? 'Model and price' : 'Change model'}
         </Button>
         <Button look="quiet" disabled={busy} onClick={() => setRemoving(true)}>
           Remove
@@ -197,6 +197,21 @@ function Card({ ai, kind, up, down, onChange }: {
           <IconButton label={`Move ${ai.name} down`} icon="down" disabled={!down} onClick={down} />
         </span>
       </div>
+      {models && ai.needs_key && (
+        <label className="mt-3 flex items-start gap-2">
+          <input
+            type="checkbox"
+            className="mt-1.5 size-4 accent-accent"
+            checked={!ai.free_plan}
+            disabled={busy}
+            onChange={(e) => change({ free_plan: !e.target.checked })}
+          />
+          <span>
+            I pay for this key
+            <span className="block text-muted">Then the Usage screen adds up what your answers cost.</span>
+          </span>
+        </label>
+      )}
       {models && (
         <label className="mt-3 block">
           <span className="font-semibold">Model</span>

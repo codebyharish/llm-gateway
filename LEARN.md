@@ -103,6 +103,26 @@ any of them takes it. Then make `settle` do nothing and run `tests/test_hold_set
 14. What does the lock in `hold` protect?
 15. Why is a plain SHA-256 hash fine for gateway keys, when passwords need a slow hash?
 
+## Step 6. More AIs and the Usage screen
+
+**Problem.** Kids ask "how many coins did I spend?", and nobody has the answer.
+
+**How we solved it.** The notebook from step 2 already has every order, so this screen only adds it up. Prices
+live in one file with the date we checked them. If a price is missing, the screen says "Unknown". New AIs wait
+in a list called `WAITING` until they have answered a real message, so the app never promises something we did
+not see working.
+
+**Read.** `app/prices.py`, `summary` in `app/usage.py`, then `WAITING` in `app/catalog.py`.
+
+**Break it.** In `app/prices.json`, delete `gemini-3.5-flash-lite` and turn on "I pay for this key". The cost
+becomes "Unknown" and not "$0".
+
+**Interview questions**
+
+16. Why show the median time to first word, and not the average?
+17. The price of a model changes on 1 January. How does the app handle it?
+18. What makes it easy to add another AI?
+
 ---
 
 ## Answers
@@ -130,3 +150,7 @@ any of them takes it. Then make `settle` do nothing and run `tests/test_hold_set
     the last free place and both take it. This is called a race condition.
 15. People choose weak passwords that can be guessed, so guessing must be slow. Our keys are 32 random bytes,
     and nobody can guess those however fast they try.
+16. One slow answer of 60 seconds pulls the average up a lot. The median is what usually happens.
+17. Each price has a start date. We use the last one that has started, so old rows keep their old cost.
+18. Every AI has the same small shape (`stream` and `models`). Most use the OpenAI format, so a new one is only
+    an address and a few words of help. The router does not change.

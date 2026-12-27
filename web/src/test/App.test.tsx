@@ -4,6 +4,7 @@ import { beforeEach, expect, test, vi } from 'vitest'
 import { Answer } from '../Answer'
 import { App } from '../App'
 import type { AICard } from '../types'
+import { roundUp } from '../UsageScreen'
 
 const card = (id: string, name: string, more: Partial<AICard> = {}): AICard => ({
   id, name, maker: name, model: `${id}-1`, needs_key: true, free_plan: true, last_four: '9876',
@@ -116,4 +117,8 @@ test('an answer cannot run code, load pictures or open strange links', () => {
   expect(container.querySelector('script, img, iframe')).toBeNull()
   expect(container.querySelector('a')?.getAttribute('href') || '').not.toContain('javascript')
   expect((window as any).hacked).toBeUndefined()
+})
+
+test('the chart top is a round number just above the biggest bar', () => {
+  expect([0, 5, 6, 32, 50, 51, 999].map(roundUp)).toEqual([5, 5, 8, 40, 50, 80, 1000])
 })

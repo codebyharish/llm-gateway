@@ -19,6 +19,24 @@ def why(name: str, reason: Reason) -> str:
     return _WHY[reason].format(name=name)
 
 
+def reason_alone(reason: str) -> str:
+    """A few words for the usage table, where the AI's name is already beside it."""
+    return {
+        Reason.LIMIT: "Limit is over",
+        Reason.CREDIT: "Out of credit",
+        Reason.DOWN: "Not working",
+        Reason.NETWORK: "Could not be reached",
+        Reason.TIMEOUT: "Took too long",
+        Reason.KEY: "Key refused",
+        Reason.MODEL: "Model not available",
+        Reason.EMPTY: "Empty answer",
+        Reason.PAUSED: "All paused",
+        Reason.TOO_LONG: "Chat too long",
+        Reason.OWN_LIMIT: "Your own limit",
+        Reason.BAD_REQUEST: "Message not accepted",
+    }[Reason(reason)]
+
+
 def _inside(sentence_part: str) -> str:
     """ "This computer" is a name, but in the middle of a sentence it needs a small t."""
     return sentence_part.replace("This computer", "this computer", 1)

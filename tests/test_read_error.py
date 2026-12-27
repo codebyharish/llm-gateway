@@ -33,6 +33,10 @@ GEMINI_LIMIT = [{"error": {"code": 429, "status": "RESOURCE_EXHAUSTED",
         (429, GEMINI_LIMIT, Reason.LIMIT),
         (429, {"error": {"type": "insufficient_quota", "message": "You exceeded your current quota"}}, Reason.CREDIT),
         (400, {"error": {"message": "Your credit balance is too low"}}, Reason.CREDIT),  # reported as 400
+        # Real replies from Groq and OpenRouter to a wrong key:
+        (401, {"error": {"message": "Invalid API Key", "type": "invalid_request_error", "code": "invalid_api_key"}},
+         Reason.KEY),
+        (401, {"error": {"message": "Missing Authentication header", "code": 401}}, Reason.KEY),
         (402, {}, Reason.CREDIT),
         (401, {"error": {"message": "Invalid"}}, Reason.KEY),
         (400, {"error": {"code": "context_length_exceeded", "message": "..."}}, Reason.TOO_LONG),

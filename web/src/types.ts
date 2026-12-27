@@ -41,6 +41,36 @@ export type ConnectedApp = {
   created: number
 }
 
+export type UsageRow = {
+  id: number
+  at: number
+  app: string
+  outcome: 'ok' | 'stopped' | 'broke' | 'failed'
+  ai_name: string | null
+  model: string | null
+  input_tokens: number | null
+  output_tokens: number | null
+  cost: number | null
+  first_word_ms: number | null
+  backup: number
+  saved_answer: number
+  why: string | null
+}
+
+export type Day = { day: string; requests: number; tokens: number }
+
+export type Usage = {
+  requests: number
+  input_tokens: number
+  output_tokens: number
+  cost: number
+  unknown_costs: number
+  rescues: number
+  first_word_ms: number | null
+  days: Day[]
+  recent: UsageRow[]
+}
+
 export type About = {
   state?: 'done' | 'stopped' | 'broke'
   ai_id?: string
