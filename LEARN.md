@@ -183,6 +183,25 @@ it again. Chats and keys live outside the box, so a new box never throws them aw
 26. The first build took some Windows files from a Java folder. Why is that a problem, and what was the fix?
 27. Why does Windows warn people about this file, and what can be done?
 
+## Steps 10 and 11. The release page, and honest numbers
+
+**Problem.** "Our canteen is super fast!" is easy to say. Nobody believes it without a stopwatch.
+
+**How we solved it.** A script is the stopwatch. It asks a pretend cook who answers at once, first directly and then
+through the helper. The difference is the helper's own time. The README has only numbers from scripts, and says
+who made the test and on which computer.
+
+**Read.** `tools/measure.py`, then the table in `README.md`.
+
+**Break it.** In `measure.py`, run all direct requests first and all gateway requests after them. If something else
+on your computer gets busy halfway, the numbers become unfair. That is why we take turns.
+
+**Interview questions**
+
+28. Why measure with a pretend AI, and not with Gemini?
+29. Why the middle value and p95, and not only the average?
+30. How do you know that the app really opens in under 2 seconds for other people?
+
 ---
 
 ## Answers
@@ -230,3 +249,8 @@ it again. Chats and keys live outside the box, so a new box never throws them aw
     now gives PyInstaller a PATH with only the Windows folders.
 27. The file is not signed and is new, so Windows has no reason to trust it yet. Signing helps. Until then we
     publish the SHA-256, so people can check that they have the same file that we made.
+28. Gemini's own time changes by hundreds of milliseconds, which would hide our 6 ms. The pretend AI is always the
+    same, so the difference is ours. It is only in the tool, never in the app.
+29. The middle value is what usually happens. p95 shows the slow cases: 95 of 100 requests are faster than it.
+30. We don't. It is one laptop, and the first start after installing took about 10 seconds, while Windows checked
+    the new files. The README says both.

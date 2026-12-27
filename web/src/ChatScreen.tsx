@@ -4,7 +4,7 @@ import type { Message } from './types'
 import { Button, Icon, Notice } from './ui'
 import type { Chats } from './useChats'
 
-const Turn = memo(({ message, retry }: { message: Message; retry?: () => void }) => {
+const Turn = memo(({ message, coming, retry }: { message: Message; coming: boolean; retry?: () => void }) => {
   if (message.role === 'user')
     return (
       <div className="max-w-[85%] self-end rounded-xl rounded-br-sm bg-soft px-3.5 py-2.5 wrap-anywhere whitespace-pre-wrap">
@@ -13,7 +13,7 @@ const Turn = memo(({ message, retry }: { message: Message; retry?: () => void })
       </div>
     )
   const about = message.about ?? {}
-  const unfinished = about.state === 'stopped' ? 'You stopped this answer.' : about.message
+  const unfinished = coming ? null : about.state === 'stopped' ? 'You stopped this answer.' : about.message
   return (
     <div>
       {about.note && <Handover text={about.note} />}
@@ -121,6 +121,7 @@ export function ChatScreen({ chats, ready, openAIs }: {
               <Turn
                 key={i}
                 message={message}
+                coming={i === last && !!current.busy}
                 retry={i === last && !current.busy ? () => chats.retry() : undefined}
               />
             ))}
