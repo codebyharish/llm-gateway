@@ -79,6 +79,7 @@ own tests, so I can delete the code and write it again for practice:
 - `app/privacy/`: finds private details and swaps them for labels. `tools/score.py`: precision and recall
 - `app/saved/`: finds an old answer for a repeated question
 - `app/prices.json`: prices with the date they were checked
+- `installer/`: makes the setup file. `app/clean_up.py`: removes keys and data. `app/updates.py`: newer version?
 - `app/window.py`: opens the window. `web/src/`: the screens. `web/src/tokens.css`: colours and fonts
 - `tests/fakes.py`: the pretend AIs. They are never part of the app
 
@@ -226,6 +227,7 @@ write "waiting for Harish" beside the step and go on to the next one.
       Actions job that builds it.
       *Done when:* it installs and gives a real answer on a Windows computer that has no Python or Node,
       and installing a newer version keeps chats and keys.
+      *Waiting for Harish:* one real computer without Python or Node. Everything else passed.
 - [ ] **10. Public release.** README with one screenshot, one short GIF, a big download link, a privacy
       note and a licence. Show me everything, then ask before publishing.
       *Done when:* 5 people install it without my help, and I have written down what confused them.
@@ -257,7 +259,8 @@ built yet. Don't call this "production-grade" or "enterprise".
 - Score of the privacy check: `.venv\Scripts\python -m tools.check_privacy`
 - Score of saved answers: `.venv\Scripts\python -m tools.check_saved_answers`
 - UI: `cd web`, then `npm test`, `npm run build`, or `npm run dev` beside `.venv\Scripts\python -m tools.dev`
-- Installer: add the command here in step 9
+- Installer: `.venv\Scripts\python installer\build.py` puts the setup file in `dist/`. GitHub builds it too, and a tag
+  such as `v0.1.0` makes a draft release
 
 Keep `run.bat` working by double-click after every step. Update sections 3 and 9 and this list when
 they change, and keep this file short.
