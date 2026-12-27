@@ -41,6 +41,26 @@ and "free" are different things.
 5. Why is an unknown price saved as empty and not 0?
 6. How do you prove that message text is never saved in the usage table?
 
+## Step 3. Real AIs and safe keys
+
+**Problem.** Each cook speaks a different language, and each needs a secret password. If someone steals the
+password, they can eat on your money.
+
+**How we solved it.** Each cook gets a small translator file, so the helper hears the same words from all of
+them. Passwords go in the Windows safe (Credential Manager), never in our notebook. The door also has three
+guards, because any website you open can knock on `127.0.0.1`: *Host* (is this our address?), *Origin* (which
+website sent you?) and a random *token* that only our own window knows.
+
+**Read.** `app/providers/read_error.py`, `app/keys.py`, then `app/security.py`.
+
+**Break it.** In `app/security.py`, make the Origin check always pass. `test_websites_are_refused` fails.
+
+**Interview questions**
+
+7. Why is the HTTP status number not enough to know what went wrong?
+8. The app only listens on `127.0.0.1`. Why does it still need the Host and Origin checks?
+9. Why does the app try a key with a real call before saving it?
+
 ---
 
 ## Answers
@@ -52,3 +72,9 @@ and "free" are different things.
 4. `finally` runs on success, on errors and when the user presses Stop, so no request is ever missed.
 5. Zero means "this was free". If we do not know, saying 0 would be a lie about money.
 6. A test sends a secret word through the app, then searches the bytes of the database file for it.
+7. Gemini reports a wrong key as 400 (we saw this in a real call), and OpenAI uses 429 for both "slow down"
+   and "no credit left". So we read the error's type and words too.
+8. Websites run inside the user's browser, and that browser is on the same computer. Origin stops a normal
+   website. Host stops DNS rebinding, where a website's name is changed to point at 127.0.0.1.
+9. The user finds out about a wrong key at once, on the screen where they can fix it, and not in the middle
+   of a chat.
