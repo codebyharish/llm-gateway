@@ -202,6 +202,27 @@ on your computer gets busy halfway, the numbers become unfair. That is why we ta
 29. Why the middle value and p95, and not only the average?
 30. How do you know that the app really opens in under 2 seconds for other people?
 
+## Step 12. The server version for a team
+
+**Problem.** The school is big now, and one helper is not enough. With two helpers, each has their own notebook, so a
+kid can spend all their coins twice.
+
+**How we solved it.** Both helpers use one coin board on the wall (Redis). "Is there room? Take it." is one single
+move on that board, so two helpers can never take the same last coin. The big notebook (PostgreSQL) is shared too,
+and a person at the door (nginx) sends each kid to a free helper. A helper who goes home first finishes the kids
+who are already at the counter.
+
+**Read.** `server/redis_limit.py`, then `server/main.py` and `compose.yaml`.
+
+**Break it.** In `compose.yaml`, give gateway-2 its own Redis. Run `python -m tools.load_test_server`. The team can now
+spend almost twice its limit, and the test says so.
+
+**Interview questions**
+
+31. The app uses a lock for `hold`. Why is that not enough for two copies?
+32. One copy was stopped during the load test and no request failed. How?
+33. Why does the server refuse everybody when Redis is down, but go on when PostgreSQL is down for a moment?
+
 ---
 
 ## Answers
@@ -254,3 +275,9 @@ on your computer gets busy halfway, the numbers become unfair. That is why we ta
 29. The middle value is what usually happens. p95 shows the slow cases: 95 of 100 requests are faster than it.
 30. We don't. It is one laptop, and the first start after installing took about 10 seconds, while Windows checked
     the new files. The README says both.
+31. A lock lives inside one program. The other copy can't see it. A script in Redis runs alone from start to end,
+    so it does the same job for all copies.
+32. The stopped copy takes no new requests and has up to 60 seconds to finish the open ones. nginx can't connect to
+    it any more, so it uses the other copy. A crash is different: the 13 requests inside that copy were lost.
+33. Without Redis we can't check the limit, and passing it can cost real money. Without PostgreSQL only the
+    usage rows are late. They wait in memory and are written when it is back.

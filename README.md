@@ -72,6 +72,10 @@ All on one laptop (Windows 11, 15 GB memory). We wrote the test lines and pairs 
 - Text only, no pictures or files. Connected coding tools can chat, but the AI can't edit files through this app.
 - No Mac or phone version.
 
+## For a team
+
+There is also a [server version](server/README.md) that starts with `docker compose up`.
+
 ## For developers
 
 You need Python 3.11+ and Node.js 24. Double-click `run.bat` to run the app from its source. [CLAUDE.md](CLAUDE.md)

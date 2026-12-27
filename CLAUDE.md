@@ -80,6 +80,7 @@ own tests, so I can delete the code and write it again for practice:
 - `app/saved/`: finds an old answer for a repeated question
 - `app/prices.json`: prices with the date they were checked
 - `installer/`: makes the setup file. `app/clean_up.py`: removes keys and data. `app/updates.py`: newer version?
+- `server/`: the team version. `compose.yaml` starts it
 - `app/window.py`: opens the window. `web/src/`: the screens. `web/src/tokens.css`: colours and fonts
 - `tests/fakes.py`: the pretend AIs. They are never part of the app
 
@@ -234,7 +235,7 @@ write "waiting for Harish" beside the step and go on to the next one.
       *Waiting for Harish:* say yes to publishing, then 5 people install it.
 - [x] **11. Measure it.** A script for the delay the gateway adds and how fast the app opens.
       *Done when:* the numbers in the README come from that script.
-- [ ] **12. Server version for a team.** The same gateway core without the chat screens, started with
+- [x] **12. Server version for a team.** Not online. Harish decides about hosting. The same gateway core without the chat screens, started with
       `docker compose up`. Usage in PostgreSQL, token limits in Redis, AI keys from environment
       variables, one gateway key per team, and a health check. It listens only on this computer by
       default. Tell me the hosting choices and costs, and ask before putting it online.
@@ -260,6 +261,7 @@ built yet. Don't call this "production-grade" or "enterprise".
 - Score of the privacy check: `.venv\Scripts\python -m tools.check_privacy`
 - Score of saved answers: `.venv\Scripts\python -m tools.check_saved_answers`
 - The numbers in the README: `.venv\Scripts\python -m tools.measure`
+- Team server: `docker compose up -d --wait`, and its load test: `.venv\Scripts\python -m tools.load_test_server`
 - UI: `cd web`, then `npm test`, `npm run build`, or `npm run dev` beside `.venv\Scripts\python -m tools.dev`
 - Installer: `.venv\Scripts\python installer\build.py` puts the setup file in `dist/`. GitHub builds it too, and a tag
   such as `v0.1.0` makes a draft release
