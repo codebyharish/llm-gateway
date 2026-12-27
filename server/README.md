@@ -33,7 +33,8 @@ team's limit in tokens per minute. `list` and `remove` work in the same way as `
 
 - AI keys are read from `.env`. They are never written to the database or the logs.
 - If Redis is away, nobody gets an answer, because then nobody can check the limits.
-- If PostgreSQL is away for a short time, usage rows wait in memory. They are lost if the copy crashes meanwhile.
+- If PostgreSQL is away, a team that asked in the last 10 seconds still gets answers. After that nobody does, because
+  the team keys can't be checked. Usage rows wait in memory, and are lost if the copy crashes meanwhile.
 - Each copy finds out by itself that an AI is resting. Only the token limits are shared.
 - Redis keeps the limits in memory. If it restarts, every team starts a new minute.
 

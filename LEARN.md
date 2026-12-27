@@ -221,7 +221,7 @@ spend almost twice its limit, and the test says so.
 
 31. The app uses a lock for `hold`. Why is that not enough for two copies?
 32. One copy was stopped during the load test and no request failed. How?
-33. Why does the server refuse everybody when Redis is down, but go on when PostgreSQL is down for a moment?
+33. Why does the server refuse everybody when Redis is down, but go on for a few seconds when PostgreSQL is down?
 
 ---
 
@@ -281,3 +281,4 @@ spend almost twice its limit, and the test says so.
     it any more, so it uses the other copy. A crash is different: the 13 requests inside that copy were lost.
 33. Without Redis we can't check the limit, and passing it can cost real money. Without PostgreSQL only the
     usage rows are late. They wait in memory and are written when it is back.
+    Each copy remembers a team key for 10 seconds. After that it can't check keys, so it refuses everybody too.
