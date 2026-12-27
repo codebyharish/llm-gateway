@@ -232,7 +232,7 @@ write "waiting for Harish" beside the step and go on to the next one.
 - [ ] **10. Public release.** README with one screenshot, one short GIF, a big download link, a privacy
       note and a licence. Show me everything, then ask before publishing.
       *Done when:* 5 people install it without my help, and I have written down what confused them.
-      *Waiting for Harish:* say yes to publishing, then 5 people install it.
+      *Waiting for Harish:* 5 people install it. Version 0.1.0 is public since 2026-12-27.
 - [x] **11. Measure it.** A script for the delay the gateway adds and how fast the app opens.
       *Done when:* the numbers in the README come from that script.
 - [x] **12. Server version for a team.** Not online. Harish decides about hosting. The same gateway core without the chat screens, started with
