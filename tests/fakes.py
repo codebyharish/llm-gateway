@@ -49,3 +49,17 @@ class Clock:
 
     def __call__(self) -> float:
         return self.now
+
+
+class MemoryKeys:
+    def __init__(self, **keys):
+        self.keys = keys
+
+    def get(self, ai_id):
+        return self.keys.get(ai_id)
+
+    def set(self, ai_id, key):
+        self.keys[ai_id] = key
+
+    def delete(self, ai_id):
+        self.keys.pop(ai_id, None)

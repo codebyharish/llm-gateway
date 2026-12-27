@@ -23,6 +23,29 @@ CREATE TABLE IF NOT EXISTS usage (
     reason TEXT
 );
 CREATE INDEX IF NOT EXISTS usage_at ON usage (at);
+CREATE TABLE IF NOT EXISTS ais (
+    id TEXT PRIMARY KEY,          -- same as the kind, so there is only ever one per provider
+    model TEXT NOT NULL,
+    context INTEGER,
+    place INTEGER NOT NULL,
+    paused INTEGER NOT NULL DEFAULT 0,
+    key_problem INTEGER NOT NULL DEFAULT 0,
+    free_plan INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS chats (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    changed REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS messages (
+    chat_id TEXT NOT NULL REFERENCES chats (id) ON DELETE CASCADE,
+    place INTEGER NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    about TEXT NOT NULL DEFAULT '{}',  -- which AI answered, the switch note, and so on
+    PRIMARY KEY (chat_id, place)
+);
 """
 
 
