@@ -69,15 +69,10 @@ own tests, so I can delete the code and write it again for practice:
 
 ## 3. Where the code is now
 
-- `app/router.py`: tries AIs in order until one answers
-- `app/providers.py`: two fake AIs, plus one for any OpenAI-format API
-- `app/usage.py`: saves every request in SQLite, without message text
-- `app/main.py`: web endpoints. `app/index.html`: a plain demo page
-- `tests/`: 19 passing tests
-
-Missing: real AIs, saved keys, streaming, limits, a real UI and an installer. Move the fake AIs into
-`tests/`, and remove them, their shut-down button and the pretend prices from the app. Keep what works
-and change it in small steps. If a file above does not exist, build it.
+- `app/router.py`: tries AIs in order until one answers. `app/cooldown.py`: who is resting
+- `app/errors.py` and `app/explain.py`: why an AI failed, and how we say it to a person
+- `app/usage.py` and `app/db.py`: one SQLite row per request, without message text
+- `tests/fakes.py`: the pretend AIs. They are never part of the app
 
 ## 4. Tech
 
@@ -196,8 +191,8 @@ Strangers will trust this app with their keys. A leaked key can cost them real m
 Tick a step only when every "done when" check has really passed. If a check needs me or a classmate,
 write "waiting for Harish" beside the step and go on to the next one.
 
-- [ ] **1. Switch to a backup AI**
-- [ ] **2. Record every request**
+- [x] **1. Switch to a backup AI**
+- [x] **2. Record every request**
 - [ ] **3. Real AIs and safe keys.** Ollama and one free online AI, keys in Credential Manager, fake AIs
       moved to `tests/`, streaming and cooldown.
       *Done when:* both give real answers, and pausing the first makes the second answer.
