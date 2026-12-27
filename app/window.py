@@ -5,15 +5,21 @@ import json
 import os
 import secrets
 import socket
+import sys
 import threading
 import time
 import urllib.request
+import webbrowser
+import winreg
 from pathlib import Path
 
 import webview
 
 PORT = 8317  # other apps use this address, so it should stay the same
-DATA = Path(os.environ.get("LLMGATEWAY_DATA") or Path(os.environ["LOCALAPPDATA"]) / "LLMGateway")
+OTHER_DATA = os.environ.get("LLMGATEWAY_DATA")  # for tests: a different folder, and different saved keys
+DATA = Path(OTHER_DATA or Path(os.environ["LOCALAPPDATA"]) / "LLMGateway")
+KEYS = f"LLMGateway-{OTHER_DATA}" if OTHER_DATA else "LLMGateway"
+WEBVIEW2 = r"Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 
 LOADING = """<!doctype html><html><head><style>
   body { margin: 0; height: 100vh; display: grid; place-items: center; background: #f4f6f4; color: #56625c;
@@ -41,8 +47,32 @@ def is_free(port: int) -> bool:
 
 def already_open() -> bool:
     """Windows keeps this name for as long as the first window is open."""
+    # The installer looks for this second name, so it can ask the user to close the app first.
+    already_open.for_installer = ctypes.windll.kernel32.CreateMutexW(None, False, "LLMGatewayIsOpen")
     already_open.lock = ctypes.windll.kernel32.CreateMutexW(None, False, f"LLMGateway-{DATA}".replace("\\", "/"))
     return ctypes.windll.kernel32.GetLastError() == 183
+
+
+def has_webview2() -> bool:
+    """The part of Windows that draws our window. Windows 11 always has it, old Windows 10 may not."""
+    places = [(winreg.HKEY_LOCAL_MACHINE, "SOFTWARE\\WOW6432Node\\"), (winreg.HKEY_CURRENT_USER, "Software\\")]
+    for root, start in places:
+        try:
+            with winreg.OpenKey(root, start + WEBVIEW2) as key:
+                if winreg.QueryValueEx(key, "pv")[0] not in ("", "0.0.0.0"):
+                    return True
+        except OSError:
+            pass
+    return False
+
+
+def offer_webview2() -> None:
+    text = (
+        "LLM Gateway needs Microsoft Edge WebView2. It is free and comes from Microsoft, but it is missing "
+        "on this computer.\n\nOpen Microsoft's download page now?"
+    )
+    if ctypes.windll.user32.MessageBoxW(None, text, "LLM Gateway", 0x44) == 6:  # Yes and No, 6 is Yes
+        webbrowser.open("https://developer.microsoft.com/microsoft-edge/webview2/")
 
 
 def show_first_window() -> None:
@@ -75,7 +105,7 @@ class App:
 
         port = next(p for p in range(PORT, PORT + 10) if is_free(p))
         token = secrets.token_urlsafe(32)
-        core = Core(Database(DATA / "gateway.db"), WindowsKeys())
+        core = Core(Database(DATA / "gateway.db"), WindowsKeys(KEYS))
         web = create_app(core, token, port)
         web.state.focus = lambda: (window.restore(), window.show())
         # log_config=None: no logs at all, so nothing private can end up in one.
@@ -95,8 +125,17 @@ class App:
 
 
 def main() -> None:
+    if "--delete-my-data" in sys.argv:
+        from app.clean_up import clean_up
+        from app.keys import WindowsKeys
+
+        clean_up(DATA, WindowsKeys(KEYS))
+        return
     if already_open():
         show_first_window()
+        return
+    if not has_webview2():
+        offer_webview2()
         return
     app = App()
     window = webview.create_window(
