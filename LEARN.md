@@ -123,6 +123,26 @@ becomes "Unknown" and not "$0".
 17. The price of a model changes on 1 January. How does the app handle it?
 18. What makes it easy to add another AI?
 
+## Step 7. Hide private details
+
+**Problem.** A kid writes their home address on the order slip, and the slip goes to a cook in another town.
+
+**How we solved it.** Before a slip leaves the canteen, the helper covers private things with stickers such as
+`[email 1]`. The same person always gets the same sticker, so the cook can still follow the story. The cook in
+our own kitchen (Ollama) gets the real slip, because it never leaves. Patterns find the private parts, and we
+measured how often they are right.
+
+**Read.** `app/privacy/hide.py`, then `app/privacy/find.py`. Rewrite `tools/score.py` yourself!
+
+**Break it.** In `find.py`, change `[6-9]` in `_MOBILE` to `\d` and run `python -m tools.check_privacy`. Recall
+stays high and precision falls, because every long number is now a "phone".
+
+**Interview questions**
+
+19. What are precision and recall here? Which one matters more?
+20. The score is 95% precision and 99% recall. Why should nobody trust that number too much?
+21. What went wrong with the first version on very long text?
+
 ---
 
 ## Answers
@@ -154,3 +174,9 @@ becomes "Unknown" and not "$0".
 17. Each price has a start date. We use the last one that has started, so old rows keep their old cost.
 18. Every AI has the same small shape (`stream` and `models`). Most use the OpenAI format, so a new one is only
     an address and a few words of help. The router does not change.
+19. Precision: of what we hid, how much was really private. Recall: of what was private, how much we hid. Recall
+    matters more here: a missed key can leak, but a hidden order number is only annoying.
+20. The same author wrote the rules and the 123 test lines, so the lines may miss what real people type. A fair
+    test needs lines from other people. The rules were not changed after the first score.
+21. One pattern tried every start and every length, so the time grew with the square of the text. A 100,000
+    letter paste froze the app. We capped the lengths, and a test now fails if any strange text is slow.

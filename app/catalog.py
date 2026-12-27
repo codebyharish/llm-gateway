@@ -92,6 +92,11 @@ _ADDRESSES = {
 }
 
 
+def leaves_this_computer(kind: str, model: str) -> bool:
+    """Ollama answers here, except for its "cloud" models, which run on Ollama's own computers."""
+    return KINDS[kind].needs_key or model.endswith("cloud")
+
+
 def connect(kind: str, key: str | None, online: httpx.AsyncClient, local: httpx.AsyncClient) -> Provider:
     if kind in _ADDRESSES:
         lister = gemini.list_models if kind == "gemini" else None

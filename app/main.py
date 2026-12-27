@@ -20,6 +20,7 @@ from app.core import Core, Refused
 from app.errors import ProviderError, Reason
 from app.keys import BadKey
 from app.openai_api import openai_api
+from app.privacy.hide import hide
 from app.providers.base import Message
 from app.providers.ollama import Ollama
 from app.router import Broke, Failed, Finished, Said, Started, Waiting
@@ -83,6 +84,12 @@ class Link(BaseModel):
 
 def problem(message: str, status: int = 400) -> JSONResponse:
     return JSONResponse({"error": {"message": message}}, status)
+
+
+def newly_hidden(sent: list[Message], chat: list[ChatMessage]) -> list[dict]:
+    """What was hidden this time. Details that the user was already told about are left out."""
+    told = {h.get("text") for m in chat for h in m.about.get("hidden") or []}
+    return [{"text": h.text, "label": h.label} for h in hide(sent)[1] if h.text not in told]
 
 
 def ndjson(events) -> StreamingResponse:
@@ -261,6 +268,8 @@ def create_app(core: Core, token: str, port: int) -> FastAPI:
                             yield {"type": "waiting", "name": ai.name}
                         case Started(ai, note):
                             about |= {"ai_id": ai.id, "ai_name": ai.name, "model": ai.model, "note": note}
+                            if core.hides_from(ai):
+                                about["hidden"] = newly_hidden(messages, request.messages)
                             yield {"type": "started", **about}
                         case Said(text):
                             said.append(text)
