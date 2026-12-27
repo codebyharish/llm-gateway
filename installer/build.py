@@ -69,7 +69,7 @@ def main() -> None:
 
     setup = ROOT / "dist" / f"LLM-Gateway-Setup-{__version__}.exe"
     sha = hashlib.sha256(setup.read_bytes()).hexdigest()
-    (setup.parent / "SHA256.txt").write_text(f"{sha}  {setup.name}\n", "utf-8")
+    (setup.parent / "SHA256.txt").write_text(f"{sha}  {setup.name}\n", "utf-8", newline="\n")
     print(f"\n{setup}\n{setup.stat().st_size / 1e6:.1f} MB\nSHA-256 {sha}")
 
 

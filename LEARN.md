@@ -279,6 +279,6 @@ spend almost twice its limit, and the test says so.
     so it does the same job for all copies.
 32. The stopped copy takes no new requests and has up to 60 seconds to finish the open ones. nginx can't connect to
     it any more, so it uses the other copy. A crash is different: the 13 requests inside that copy were lost.
-33. Without Redis we can't check the limit, and passing it can cost real money. Without PostgreSQL only the
-    usage rows are late. They wait in memory and are written when it is back.
+33. Without Redis we can't check the limit, and passing it can cost real money. Without PostgreSQL, at first
+    only the usage rows are late. They wait in memory and are written when it is back.
     Each copy remembers a team key for 10 seconds. After that it can't check keys, so it refuses everybody too.
